@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Venikit — Apps for a Better Life</title>
+  <meta name="description" content="Venikit is an independent app studio creating practical, beautifully designed mobile applications to make everyday life simpler and smarter." />
+  <meta property="og:title" content="Venikit — Apps for a Better Life" />
+  <meta property="og:description" content="Independent app studio building tools that make everyday life simpler." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #0e0e10;
+      --ink-soft: #3a3a3f;
+      --ink-muted: #7a7a85;
+      --paper: #f7f6f2;
+      --paper-alt: #eeecea;
+      --accent: #2d5bff;
+      --accent-warm: #ff5c35;
+      --accent-light: #e8eeff;
+      --border: rgba(14,14,16,0.1);
+      --radius: 16px;
+      --font-head: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 40px;
+      background: rgba(247,246,242,0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 120px 40px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 40%, rgba(45,91,255,0.1) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 70%, rgba(255,92,53,0.07) 0%, transparent 60%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.4;
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      max-width: 840px;
+      text-align: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+    h1 {
+      font-family: var(--font-head);
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    h1 .accent { color: var(--accent); }
+    h1 .accent-warm { color: var(--accent-warm); }
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--ink-soft);
+      font-weight: 300;
+      max-width: 560px;
+      margin: 0 auto 40px;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+    .hero-cta {
+      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 28px;
+      border-radius: 100px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #1a47e8; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(45,91,255,0.3); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    /* ── SECTIONS ── */
+    section { padding: 100px 40px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    h2 {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      color: var(--ink-soft);
+      font-size: 1.05rem;
+      font-weight: 300;
+      max-width: 520px;
+      margin-bottom: 56px;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--ink); color: #fff; }
+    #about .section-label { color: #7d96ff; }
+    #about h2 { color: #fff; }
+    #about .section-sub { color: rgba(255,255,255,0.55); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .about-text p {
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 16px;
+      font-weight: 300;
+    }
+    .about-text p:last-child { margin-bottom: 0; }
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .stat-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+    }
+    .stat-num {
+      font-family: var(--font-head);
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat-num .unit { color: var(--accent); }
+    .stat-label { color: rgba(255,255,255,0.45); font-size: 0.85rem; }
+
+    /* ── APPS ── */
+    #apps { background: var(--paper); }
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    .app-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .app-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .app-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+    .app-card:hover::before { transform: scaleX(1); }
+    .app-icon {
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      display: grid; place-items: center;
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+    .app-card h3 {
+      font-family: var(--font-head);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+    .app-card p { color: var(--ink-muted); font-size: 0.9rem; font-weight: 300; margin-bottom: 20px; }
+    .app-tag {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .app-coming {
+      background: rgba(255,92,53,0.08);
+      color: var(--accent-warm);
+    }
+    .app-store-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      margin-top: 12px;
+      transition: background 0.2s;
+    }
+    .app-store-badge:hover { background: var(--accent); }
+
+    /* ── VALUES ── */
+    #values { background: var(--paper-alt); }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .value-item {
+      padding: 36px 28px;
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .value-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+    .value-item h3 {
+      font-family: var(--font-head);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+    .value-item p { color: var(--ink-muted); font-size: 0.88rem; font-weight: 300; }
+
+    /* ── PRIVACY & TERMS ── */
+    #privacy, #terms {
+      background: #fff;
+      border-top: 1px solid var(--border);
+    }
+    .policy-content {
+      max-width: 720px;
+    }
+    .policy-content h3 {
+      font-family: var(--font-head);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 32px 0 10px;
+      color: var(--ink);
+    }
+    .policy-content h3:first-child { margin-top: 0; }
+    .policy-content p, .policy-content li {
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+      font-weight: 300;
+      line-height: 1.8;
+      margin-bottom: 10px;
+    }
+    .policy-content ul {
+      padding-left: 20px;
+      margin-bottom: 10px;
+    }
+    .policy-date {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 6px;
+      margin-bottom: 32px;
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--paper); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .contact-info h3 {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+    .contact-row {
+      display: flex; align-items: flex-start; gap: 14px;
+      margin-bottom: 20px;
+    }
+    .contact-row-icon {
+      width: 36px; height: 36px;
+      background: var(--accent-light);
+      border-radius: 9px;
+      display: grid; place-items: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .contact-row-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+    .contact-row-val {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+    .contact-row-val a { color: var(--accent); text-decoration: none; }
+    .contact-form { display: flex; flex-direction: column; gap: 14px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    input, textarea {
+      width: 100%;
+      padding: 13px 16px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--ink);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); }
+    textarea { min-height: 120px; resize: vertical; }
+    input::placeholder, textarea::placeholder { color: var(--ink-muted); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.5);
+      padding: 40px;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: #fff;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+    .footer-logo span { color: var(--accent); }
+    .footer-links {
+      display: flex; gap: 24px; justify-content: center;
+      list-style: none; margin: 16px 0;
+    }
+    .footer-links a {
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: #fff; }
+    .footer-copy { font-size: 0.8rem; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      section { padding: 70px 20px; }
+      #hero { padding: 100px 20px 60px; }
+      h1 { font-size: 2.4rem; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .values-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Veni<span>kit</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#apps">Apps</a></li>
+    <li><a href="#values">Values</a></li>
+    <li><a href="#privacy">Privacy</a></li>
+    <li><a href="#terms">Terms</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Independent App Studio</div>
+    <h1>
+      Apps built for<br>
+      <span class="accent">everyday life,</span><br>
+      <span class="accent-warm">everywhere.</span>
+    </h1>
+    <p class="hero-sub">
+      Venikit crafts thoughtful mobile applications that simplify daily routines, empower people, and bring genuine value to users around the world.
+    </p>
+    <div class="hero-cta">
+      <a href="#apps" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M10 8l6 4-6 4V8z" fill="currentColor" stroke="none"/></svg>
+        Explore Apps
+      </a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <div class="section-label">Who We Are</div>
+        <h2>A solo studio with<br>a global vision.</h2>
+        <p>Venikit (베니킷) is an independent mobile app studio registered in South Korea. Founded with the belief that great software doesn't require a large team — just clear thinking, honest design, and genuine care for the people using it.</p>
+        <p>We build Android-first applications focused on everyday utility: tools that solve real problems, feel intuitive from the first launch, and get better with every update.</p>
+        <p>Our ambition is global. Every app we release is designed to be useful regardless of where you live, what language you speak, or how you spend your day.</p>
+      </div>
+      <div class="about-stats reveal">
+        <div class="stat-card">
+          <div class="stat-num">🌏<span class="unit"></span></div>
+          <div class="stat-label">Global audience in mind — every app built for worldwide users</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">Android<span class="unit">✓</span></div>
+          <div class="stat-label">Google Play Store primary distribution platform</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">KR<span class="unit">📍</span></div>
+          <div class="stat-label">Registered sole proprietorship, Republic of Korea</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">∞<span class="unit"></span></div>
+          <div class="stat-label">App categories — utility, lifestyle, productivity &amp; beyond</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPS -->
+<section id="apps">
+  <div class="section-inner">
+    <div class="section-label reveal">Our Apps</div>
+    <h2 class="reveal">Tools you'll actually use.</h2>
+    <p class="section-sub reveal">Every Venikit app is built around one idea: make something genuinely useful, then make it beautiful.</p>
+    <div class="apps-grid">
+      <div class="app-card reveal">
+        <div class="app-icon" style="background:#eef2ff;">🛠️</div>
+        <h3>More Apps Coming Soon</h3>
+        <p>We're actively developing our first lineup of everyday utility apps. Follow us to be notified when they launch on Google Play.</p>
+        <span class="app-tag app-coming">In Development</span>
+      </div>
+      <div class="app-card reveal">
+        <div class="app-icon" style="background:#fff4f1;">💡</div>
+        <h3>Lifestyle &amp; Convenience</h3>
+        <p>Our core focus — apps that fit naturally into your routine and save you time every single day.</p>
+        <span class="app-tag">Upcoming Category</span>
+      </div>
+      <div class="app-card reveal">
+        <div class="app-icon" style="background:#f0faf4;">📊</div>
+        <h3>Productivity Tools</h3>
+        <p>Clean, focused tools that help you stay organized, track what matters, and accomplish more with less friction.</p>
+        <span class="app-tag">Upcoming Category</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section id="values">
+  <div class="section-inner">
+    <div class="section-label reveal">Our Principles</div>
+    <h2 class="reveal">How we build.</h2>
+    <p class="section-sub reveal">Three commitments that guide every decision we make — from the first line of code to the final release.</p>
+    <div class="values-grid">
+      <div class="value-item reveal">
+        <div class="value-icon">🎯</div>
+        <h3>Purpose-First Design</h3>
+        <p>Every feature earns its place. We start with the user's goal and build backwards — no bloat, no clutter, just what's needed.</p>
+      </div>
+      <div class="value-item reveal">
+        <div class="value-icon">🔒</div>
+        <h3>Privacy by Default</h3>
+        <p>We collect only what's necessary, store it securely, and never sell your data to third parties. Your trust is the product's foundation.</p>
+      </div>
+      <div class="value-item reveal">
+        <div class="value-icon">🌐</div>
+        <h3>Built for Everyone</h3>
+        <p>Our apps are designed to be accessible and useful regardless of your language, location, device, or technical background.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY POLICY -->
+<section id="privacy">
+  <div class="section-inner">
+    <div class="section-label reveal">Legal</div>
+    <h2 class="reveal">Privacy Policy</h2>
+    <span class="policy-date">Effective: January 1, 2025 · Last Updated: May 2025</span>
+    <div class="policy-content reveal">
+      <h3>1. Introduction</h3>
+      <p>Venikit ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our mobile applications (collectively, the "Apps") available on the Google Play Store.</p>
+      <p>By downloading or using our Apps, you agree to the practices described in this policy. If you disagree, please do not use our Apps.</p>
+
+      <h3>2. Information We Collect</h3>
+      <p><strong>Information you provide directly:</strong></p>
+      <ul>
+        <li>Account information (if applicable): name, email address, username</li>
+        <li>Content you create or input within the App</li>
+        <li>Communications you send to us (e.g., support requests)</li>
+      </ul>
+      <p><strong>Information collected automatically:</strong></p>
+      <ul>
+        <li>Device identifiers (e.g., Android Advertising ID) — only where disclosed in each app</li>
+        <li>App usage data and crash logs via third-party analytics (e.g., Firebase)</li>
+        <li>IP address and general geographic region</li>
+      </ul>
+      <p>We do <strong>not</strong> collect sensitive personal information such as financial data, health records, or government-issued IDs unless explicitly stated in an individual app's supplemental privacy notice.</p>
+
+      <h3>3. How We Use Your Information</h3>
+      <ul>
+        <li>To operate, maintain, and improve our Apps</li>
+        <li>To respond to your support requests and inquiries</li>
+        <li>To detect, investigate, and prevent fraudulent or illegal activity</li>
+        <li>To send you optional service-related notifications (with your consent)</li>
+        <li>To comply with applicable laws and regulations</li>
+      </ul>
+
+      <h3>4. Sharing of Information</h3>
+      <p>We do <strong>not</strong> sell, rent, or trade your personal information. We may share data with:</p>
+      <ul>
+        <li><strong>Service providers:</strong> Third-party vendors (e.g., cloud hosting, analytics) under strict data processing agreements</li>
+        <li><strong>Legal requirements:</strong> When required by law, court order, or governmental authority</li>
+        <li><strong>Business transfers:</strong> In connection with a merger, acquisition, or sale of assets (you will be notified)</li>
+      </ul>
+
+      <h3>5. Data Retention</h3>
+      <p>We retain personal data only as long as necessary for the purposes described above, or as required by law. You may request deletion of your account and associated data at any time by contacting us.</p>
+
+      <h3>6. Children's Privacy</h3>
+      <p>Our Apps are not directed to children under the age of 13. We do not knowingly collect personal information from children under 13. If we learn that a child under 13 has provided us personal information, we will promptly delete it. If you believe a child has provided us data without parental consent, please contact us immediately.</p>
+
+      <h3>7. Your Rights</h3>
+      <p>Depending on your jurisdiction, you may have the right to:</p>
+      <ul>
+        <li>Access the personal data we hold about you</li>
+        <li>Request correction of inaccurate data</li>
+        <li>Request deletion of your data ("right to be forgotten")</li>
+        <li>Object to or restrict certain processing activities</li>
+        <li>Data portability</li>
+      </ul>
+      <p>To exercise any of these rights, contact us at <a href="mailto:venikitdev@gmail.com">venikitdev@gmail.com</a>.</p>
+
+      <h3>8. Third-Party Services</h3>
+      <p>Our Apps may integrate with third-party services (e.g., Google Play Services, Firebase). These services have their own privacy policies, which we encourage you to review. We are not responsible for the practices of third-party services.</p>
+
+      <h3>9. Security</h3>
+      <p>We implement industry-standard technical and organizational measures to protect your personal data against unauthorized access, alteration, disclosure, or destruction. However, no method of transmission over the internet is 100% secure.</p>
+
+      <h3>10. Changes to This Policy</h3>
+      <p>We may update this Privacy Policy from time to time. We will notify you of significant changes via in-app notification or email. The "Last Updated" date at the top of this page reflects the most recent revision.</p>
+
+      <h3>11. Contact Us</h3>
+      <p>If you have questions about this Privacy Policy, please contact:</p>
+      <p><strong>Venikit</strong><br>
+      Email: <a href="mailto:venikitdev@gmail.com">venikitdev@gmail.com</a><br>
+      General: <a href="mailto:venikitdev@gmail.com">venikitdev@gmail.com</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- TERMS OF SERVICE -->
+<section id="terms">
+  <div class="section-inner">
+    <div class="section-label reveal">Legal</div>
+    <h2 class="reveal">Terms of Service</h2>
+    <span class="policy-date">Effective: January 1, 2025 · Last Updated: May 2025</span>
+    <div class="policy-content reveal">
+      <h3>1. Acceptance of Terms</h3>
+      <p>By downloading, installing, or using any application published by Venikit on the Google Play Store, you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, please uninstall and discontinue use of our Apps immediately.</p>
+
+      <h3>2. License to Use</h3>
+      <p>Venikit grants you a limited, non-exclusive, non-transferable, revocable license to install and use our Apps for your personal, non-commercial purposes, strictly in accordance with these Terms and any applicable app store rules.</p>
+
+      <h3>3. Prohibited Conduct</h3>
+      <p>You agree not to:</p>
+      <ul>
+        <li>Reverse engineer, decompile, or disassemble any part of our Apps</li>
+        <li>Copy, modify, distribute, sell, or lease any part of our Apps</li>
+        <li>Use our Apps for unlawful purposes or in violation of any applicable regulation</li>
+        <li>Attempt to gain unauthorized access to our systems or networks</li>
+        <li>Upload or transmit viruses or malicious code</li>
+        <li>Scrape or harvest data from our Apps without permission</li>
+      </ul>
+
+      <h3>4. Intellectual Property</h3>
+      <p>All content, features, and functionality of our Apps — including but not limited to text, graphics, logos, icons, and software — are the exclusive property of Venikit and are protected by applicable intellectual property laws. You may not use our name, logo, or branding without prior written consent.</p>
+
+      <h3>5. In-App Purchases &amp; Subscriptions</h3>
+      <p>Some Apps may offer in-app purchases or subscription features. All purchases are final and processed through the Google Play Store. Refunds are subject to Google Play's refund policies. Subscription features may be cancelled at any time through your Google Play account settings.</p>
+
+      <h3>6. Disclaimers</h3>
+      <p>Our Apps are provided "as is" and "as available" without warranties of any kind, either express or implied, including but not limited to implied warranties of merchantability, fitness for a particular purpose, or non-infringement. We do not warrant that our Apps will be uninterrupted, error-free, or free of viruses.</p>
+
+      <h3>7. Limitation of Liability</h3>
+      <p>To the fullest extent permitted by applicable law, Venikit shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including loss of profits, data, or goodwill, arising from your use of or inability to use our Apps.</p>
+
+      <h3>8. Governing Law</h3>
+      <p>These Terms are governed by and construed in accordance with the laws of the Republic of Korea, without regard to its conflict of law principles. Any dispute arising from these Terms shall be subject to the exclusive jurisdiction of the courts located in Seoul, Republic of Korea.</p>
+
+      <h3>9. Changes to Terms</h3>
+      <p>We reserve the right to modify these Terms at any time. Continued use of our Apps after changes become effective constitutes acceptance of the revised Terms. We will provide notice of material changes via in-app notification or on this website.</p>
+
+      <h3>10. Contact</h3>
+      <p>Questions about these Terms should be sent to: <a href="mailto:venikitdev@gmail.com">venikitdev@gmail.com</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label reveal">Get in Touch</div>
+    <h2 class="reveal">We'd love to hear<br>from you.</h2>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>Contact Information</h3>
+        <div class="contact-row">
+          <div class="contact-row-icon">📧</div>
+          <div>
+            <div class="contact-row-label">General Inquiries</div>
+            <div class="contact-row-val"><a href="mailto:venikitdev@gmail.com">venikitdev@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-icon">🔒</div>
+          <div>
+            <div class="contact-row-label">Privacy &amp; Data Requests</div>
+            <div class="contact-row-val"><a href="mailto:venikitdev@gmail.com">venikitdev@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-icon">🛠️</div>
+          <div>
+            <div class="contact-row-label">App Support</div>
+            <div class="contact-row-val"><a href="mailto:venikitdev@gmail.com">venikitdev@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-icon">⚖️</div>
+          <div>
+            <div class="contact-row-label">Legal</div>
+            <div class="contact-row-val"><a href="mailto:venikitdev@gmail.com">venikitdev@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-icon">📍</div>
+          <div>
+            <div class="contact-row-label">Registered Location</div>
+            <div class="contact-row-val">Republic of Korea</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="contact-form">
+          <div class="form-row">
+            <input type="text" placeholder="Your Name" />
+            <input type="email" placeholder="Email Address" />
+          </div>
+          <input type="text" placeholder="Subject" />
+          <textarea placeholder="Your message..."></textarea>
+          <a href="#" class="btn btn-primary" style="align-self:flex-start;" onclick="alert('Thank you! Please send your message directly to venikitdev@gmail.com'); return false;">Send Message</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Veni<span>kit</span></div>
+  <p style="font-size:0.85rem; margin-bottom:4px;">Apps for a Better Life</p>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#apps">Apps</a></li>
+    <li><a href="#privacy">Privacy Policy</a></li>
+    <li><a href="#terms">Terms of Service</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 Venikit. All rights reserved. Registered in Republic of Korea.</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
