@@ -41,6 +41,9 @@ nav a{color:#C9D3E6;text-decoration:none;padding:6px 12px;border-radius:8px;font
 nav a:hover{color:#fff}
 nav a[aria-current="page"]{background:var(--amber);color:var(--ink);font-weight:700}
 
+  a.slot{text-decoration:none}
+a.slot:hover{background:#FFC24D}
+  
 .page{display:none;padding:56px 0 72px}
 .page.on{display:block}
 h1{font:700 clamp(30px,6vw,52px)/1.2 var(--display);letter-spacing:-.02em;max-width:16em}
@@ -126,9 +129,11 @@ html[lang="ko"] .en,html[lang="en"] .ko{display:none!important}
     <h1><span class="ko">생활에 편리한 도구를 만듭니다.</span><span class="en">We build simple tools for everyday life.</span></h1>
     <p class="lead ko">Venikit(베니킷)은 안드로이드, iOS, 웹에서 쓸 수 있는 작고 쓸모 있는 앱을 만드는 개인 개발 스튜디오입니다.</p>
     <p class="lead en">Venikit is an independent studio making small, useful apps for Android, iOS, and the web.</p>
-    <div class="tray" aria-hidden="true">
+    <div class="tray">
       <div class="slot full">Venikit</div>
-      <div class="slot"><span class="ko">다음 도구</span><span class="en">Next tool</span></div>
+      <a class="slot full" href="https://pixel.venikit.com" target="_blank" rel="noopener">
+        <span class="ko">픽셀만들기</span><span class="en">PixelMaker</span>
+      </a>
       <div class="slot"><span class="ko">다음 도구</span><span class="en">Next tool</span></div>
       <div class="slot"><span class="ko">다음 도구</span><span class="en">Next tool</span></div>
     </div>
