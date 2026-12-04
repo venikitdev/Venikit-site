@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Venikit (베니킷) — 생활에 편리한 도구</title>
-<meta name="description" content="Venikit(베니킷)은 생활에 편리한 도구를 만드는 앱·웹앱 개발 스튜디오입니다.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='https://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2314213D'/%3E%3Cpath d='M26 30l24 42 24-42' fill='none' stroke='%23FFB020' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>Venikit</title>
+<meta name="description" content="Venikit — simple tools for everyday life. Apps and web apps.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2314213D'/%3E%3Cpath d='M26 30l24 42 24-42' fill='none' stroke='%23FFB020' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&display=swap" rel="stylesheet">
 <!--
   TODO(배포 전 수정할 곳) — 검색: "TODO"
   1) 이메일 / SNS 주소
@@ -16,8 +16,6 @@
   3) 개인정보처리방침의 시행일, 이메일
   애드센스 승인 후: <head>에 애드센스 스크립트, 웹앱 페이지의 .ad-slot 자리에 광고 코드
 -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6859652328851973"
-     crossorigin="anonymous"></script>
 <style>
 :root{
   --ink:#14213D; --ink-2:#4A5670; --paper:#F2F5F9; --card:#FFFFFF;
@@ -41,9 +39,6 @@ nav a{color:#C9D3E6;text-decoration:none;padding:6px 12px;border-radius:8px;font
 nav a:hover{color:#fff}
 nav a[aria-current="page"]{background:var(--amber);color:var(--ink);font-weight:700}
 
-  a.slot{text-decoration:none}
-a.slot:hover{background:#FFC24D}
-  
 .page{display:none;padding:56px 0 72px}
 .page.on{display:block}
 h1{font:700 clamp(30px,6vw,52px)/1.2 var(--display);letter-spacing:-.02em;max-width:16em}
@@ -75,7 +70,7 @@ p{max-width:40em;color:var(--ink-2)}
 
 .policy h3{margin-top:32px}
 .policy p,.policy li{max-width:44em;color:var(--ink-2);font-size:15.5px}
-.policy ul{padding-left:20px;margin-top:6px}
+.policy ul{padding-inline-start:20px;margin-top:6px}
 .meta{font-size:14px;margin-top:8px}
 
 .contact-list{margin-top:28px;display:grid;gap:12px;max-width:520px}
@@ -92,15 +87,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .page{padding:40px 0 56px}
 }
 
-html[lang="ko"] .en,html[lang="en"] .ko{display:none!important}
-.lang{display:flex;border:1px solid #3C4C70;border-radius:8px;overflow:hidden}
-.lang button{font:700 13px var(--display);background:transparent;color:#C9D3E6;border:0;padding:6px 11px;cursor:pointer}
-.lang button[aria-pressed="true"]{background:#fff;color:var(--ink)}
 .right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .policy h3:first-of-type{margin-top:24px}
 .biz{width:100%;font-size:13px;line-height:1.8;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
 .note{background:var(--card);border-left:4px solid var(--amber);padding:12px 16px;border-radius:0 10px 10px 0;margin-top:20px;font-size:14.5px;max-width:44em}
+.lang select{font:700 13px var(--display);background:var(--ink);color:#fff;border:1px solid #3C4C70;border-radius:8px;padding:7px 10px;cursor:pointer;max-width:170px}
+.lang select option{background:#fff;color:var(--ink)}
+a.slot{text-decoration:none}
+a.slot:hover{background:#FFC24D}
+[dir="rtl"] .logo,[dir="rtl"] .contact-list a{text-align:start}
 </style>
+<!--
+  언어팩 구조: lang/<코드>.js 파일을 필요할 때 불러옵니다. 새 언어는 LANGS에 한 줄 + 팩 파일 추가.
+  TODO(배포 전 수정): 아래 SITE 값 (이메일, SNS, 시행일). SNS를 쓰지 않으면 "" 로 두면 숨겨집니다.
+  애드센스 승인 후: <head>에 애드센스 스크립트, 웹앱 페이지의 .ad-slot 자리에 광고 코드.
+-->
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6859652328851973"
+     crossorigin="anonymous"></script>
 </head>
 <body>
 <header>
@@ -108,286 +112,215 @@ html[lang="ko"] .en,html[lang="en"] .ko{display:none!important}
     <a class="logo" href="#home"><i><svg viewBox="0 0 24 24" fill="none" stroke="#14213D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7l7 12 7-12"/></svg></i>Venikit</a>
     <div class="right">
       <nav aria-label="Main">
-        <a href="#home"><span class="ko">홈</span><span class="en">Home</span></a>
-        <a href="#apps"><span class="ko">앱</span><span class="en">Apps</span></a>
-        <a href="#webapps"><span class="ko">웹앱</span><span class="en">Web apps</span></a>
-        <a href="#privacy"><span class="ko">개인정보처리방침</span><span class="en">Privacy Policy</span></a>
-        <a href="#contact">Contact</a>
+        <a href="#home" data-i18n="nav_home"></a>
+        <a href="#apps" data-i18n="nav_apps"></a>
+        <a href="#webapps" data-i18n="nav_web"></a>
+        <a href="#privacy" data-i18n="nav_privacy"></a>
+        <a href="#contact" data-i18n="nav_contact"></a>
       </nav>
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-set="ko" aria-pressed="true">KO</button>
-        <button type="button" data-set="en" aria-pressed="false">EN</button>
-      </div>
+      <div class="lang"><select id="langsel" aria-label="Language"></select></div>
     </div>
   </div>
 </header>
 
 <main>
-<!-- HOME -->
-<section class="page" id="home" data-title-ko="Venikit (베니킷) — 생활에 편리한 도구" data-title-en="Venikit — Simple tools for everyday life">
+<section class="page" id="home">
   <div class="wrap">
-    <h1><span class="ko">생활에 편리한 도구를 만듭니다.</span><span class="en">We build simple tools for everyday life.</span></h1>
-    <p class="lead ko">Venikit(베니킷)은 안드로이드, iOS, 웹에서 쓸 수 있는 작고 쓸모 있는 앱을 만드는 개인 개발 스튜디오입니다.</p>
-    <p class="lead en">Venikit is an independent studio making small, useful apps for Android, iOS, and the web.</p>
-    <div class="tray">
-      <div class="slot full">Venikit</div>
-      <a class="slot full" href="https://pixel.venikit.com" target="_blank" rel="noopener">
-        <span class="ko">픽셀만들기</span><span class="en">PixelMaker</span>
-      </a>
-      <div class="slot"><span class="ko">다음 도구</span><span class="en">Next tool</span></div>
-      <div class="slot"><span class="ko">다음 도구</span><span class="en">Next tool</span></div>
-    </div>
-    <p class="tray-note"><span class="ko">하나씩 채워가는 도구 상자입니다.</span><span class="en">A toolbox we fill one tool at a time.</span></p>
+    <h1 data-i18n="home_h1"></h1>
+    <p class="lead" data-i18n="home_lead"></p>
+    <div class="tray" id="tray"></div>
+    <p class="tray-note" data-i18n="tray_note"></p>
     <div class="about">
-      <div><b><span class="ko">앱</span><span class="en">Apps</span></b><p class="ko">Google Play와 App Store에 출시하는 모바일 앱을 만듭니다.</p><p class="en">Mobile apps published on Google Play and the App Store.</p></div>
-      <div><b><span class="ko">웹앱</span><span class="en">Web apps</span></b><p class="ko">설치 없이 브라우저에서 바로 쓰는 도구를 이 사이트에서 제공합니다.</p><p class="en">Tools you can use right in your browser, with nothing to install.</p></div>
-      <div><b><span class="ko">글로벌</span><span class="en">Global</span></b><p class="ko">한국을 시작으로 전 세계 사용자를 위한 서비스를 준비합니다. 게임 개발도 검토하고 있습니다.</p><p class="en">Starting in Korea, built for users worldwide. We are also exploring games.</p></div>
+      <div><b data-i18n="a1_t"></b><p data-i18n="a1_p"></p></div>
+      <div><b data-i18n="a2_t"></b><p data-i18n="a2_p"></p></div>
+      <div><b data-i18n="a3_t"></b><p data-i18n="a3_p"></p></div>
     </div>
   </div>
 </section>
 
-<!-- APPS -->
-<section class="page" id="apps" data-title-ko="앱 — Venikit" data-title-en="Apps — Venikit">
+<section class="page" id="apps">
   <div class="wrap">
-    <h2><span class="ko">마켓에 등록된 앱</span><span class="en">Apps on the stores</span></h2>
-    <p class="ko">Google Play와 App Store에서 받을 수 있는 Venikit의 앱입니다.</p>
-    <p class="en">Venikit apps available on Google Play and the App Store.</p>
+    <h2 data-i18n="apps_h"></h2>
+    <p data-i18n="apps_p"></p>
     <div id="apps-list"></div>
   </div>
 </section>
 
-<!-- WEBAPPS -->
-<section class="page" id="webapps" data-title-ko="웹앱 — Venikit" data-title-en="Web apps — Venikit">
+<section class="page" id="webapps">
   <div class="wrap">
-    <h2><span class="ko">웹앱</span><span class="en">Web apps</span></h2>
-    <p class="ko">설치 없이 브라우저에서 바로 사용할 수 있는 도구입니다. 무료로 제공합니다.</p>
-    <p class="en">Tools you can use instantly in your browser. Free to use.</p>
+    <h2 data-i18n="web_h"></h2>
+    <p data-i18n="web_p"></p>
     <div id="webapps-list"></div>
-    <!-- 애드센스 승인 후 광고 코드를 여기에 넣으세요 / Place AdSense code here after approval -->
+    <!-- 애드센스 승인 후 광고 코드를 여기에 / Place AdSense code here after approval -->
     <div class="ad-slot" aria-label="Ads"></div>
   </div>
 </section>
 
-<!-- PRIVACY (Korean) -->
-<section class="page policy" id="privacy" data-title-ko="개인정보처리방침 — Venikit" data-title-en="Privacy Policy — Venikit">
-<div class="wrap ko">
-  <h2>개인정보처리방침</h2>
-  <p class="meta">시행일: TODO 2026년 00월 00일 · 최종 수정일: TODO 2026년 00월 00일</p>
-  <p style="margin-top:16px">Venikit(베니킷, 개인사업자, 이하 "운영자")은 이용자의 개인정보를 소중히 여기며 「개인정보 보호법」 등 관련 법령과 Google Play 개발자 프로그램 정책을 준수합니다. 이 방침은 운영자가 제공하는 모바일 앱과 이 웹사이트·웹앱(이하 "서비스")에 적용됩니다. 앱마다 수집 항목이 다를 수 있어, 각 앱의 구체적인 내용은 아래 "앱별 안내"와 스토어의 데이터 보안 섹션에 표시합니다.</p>
-
-  <h3>1. 수집하는 정보</h3>
-  <ul>
-    <li><b>이용자가 직접 제공하는 정보:</b> 문의 시 보내는 이메일 주소와 내용. 계정 기능이 있는 앱은 계정 생성에 필요한 정보(예: 이메일).</li>
-    <li><b>자동으로 수집되는 정보:</b> 기기 모델, OS 버전, 앱 버전, 언어, 오류·충돌 로그, 서비스 이용 기록.</li>
-    <li><b>광고 관련 정보:</b> 광고를 사용하는 서비스에서는 광고 식별자, IP 주소, 쿠키 등이 광고 사업자(Google 등)에 의해 수집될 수 있습니다.</li>
-  </ul>
-  <p>서비스 기능에 필요하지 않은 정보는 수집하지 않습니다. 위치, 연락처, 사진·영상, 마이크, 카메라 등 민감한 권한이 필요한 기능은 해당 앱에서 권한을 요청하기 직전에 수집 목적과 이용 방식을 별도 화면으로 안내하고, 이용자가 직접 동의한 뒤에만 접근합니다.</p>
-
-  <h3>2. 이용 목적</h3>
-  <ul>
-    <li>서비스 제공과 유지, 기능 개선</li>
-    <li>오류 분석과 보안·부정 이용 방지</li>
-    <li>문의 응대</li>
-    <li>광고 게재 (광고를 사용하는 서비스에 한함)</li>
-  </ul>
-  <p>수집한 정보는 이용자가 합리적으로 예상할 수 있는, 위에 밝힌 목적으로만 사용합니다.</p>
-
-  <h3>3. 판매 금지 및 제3자 제공</h3>
-  <p>운영자는 이용자의 개인정보·민감정보를 판매하지 않으며, 법령에 근거가 있는 경우를 제외하고 제3자에게 제공하지 않습니다. 서비스 운영을 위해 아래와 같은 외부 서비스(SDK 포함)를 사용할 수 있으며, 이들은 각자의 정책에 따라 정보를 처리합니다.</p>
-  <ul>
-    <li>Google (AdMob, AdSense, Google Play 서비스, Firebase 등): 광고, 분석, 오류 수집</li>
-    <li>Cloudflare, GitHub: 웹사이트 호스팅과 보안</li>
-  </ul>
-  <p>실제로 사용하는 서비스는 앱별 안내에 명시하며, 사용하는 SDK가 정책을 준수하는지 확인합니다.</p>
-
-  <h3>4. 광고 및 쿠키</h3>
-  <p>일부 서비스는 Google AdSense, Google AdMob 등의 광고를 사용할 수 있습니다. Google 등 광고 사업자는 쿠키나 광고 식별자를 사용해 이용자의 이전 방문·이용 기록을 바탕으로 광고를 게재할 수 있습니다. 이용자는 <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google 광고 설정</a>에서 맞춤 광고를 끌 수 있고, 기기의 광고 ID 재설정·삭제 및 브라우저의 쿠키 차단도 사용할 수 있습니다. 유럽경제지역(EEA)·영국 등 해당 지역에서는 법에 따라 동의 관리 절차(CMP)로 동의를 받은 뒤 광고를 개인화합니다.</p>
-
-  <h3>5. 보관 기간 및 파기</h3>
-  <p>정보는 수집 목적이 달성되면 지체 없이 삭제합니다. 법령이 보관을 요구하는 경우에는 그 기간 동안만 보관합니다. 문의 이메일은 응대가 끝난 뒤 삭제합니다. 보관 기간이 정해진 항목은 앱별 안내에 표시합니다.</p>
-
-  <h3>6. 이용자의 권리와 계정·데이터 삭제 요청</h3>
-  <p>이용자는 개인정보의 열람, 정정, 삭제, 처리 정지, 동의 철회를 요청할 수 있습니다. 한국 이용자뿐 아니라 EU/EEA(GDPR), 영국, 미국 캘리포니아(CCPA/CPRA) 등 각 지역 법에 따른 권리도 존중합니다.</p>
-  <p id="account-deletion"><b>계정 및 데이터 삭제:</b> 계정 기능이 있는 앱은 앱 안에서 계정을 삭제할 수 있는 메뉴를 제공합니다. 앱을 설치하지 않은 상태에서도 아래 이메일로 "계정 삭제 요청"이라고 보내 주시면(가입한 이메일 주소를 함께 알려 주세요) 확인 후 계정과 연결된 데이터를 삭제하고 결과를 회신합니다. 법령상 보관 의무가 있는 정보는 그 기간 동안 보관 후 삭제합니다.</p>
-
-  <h3>7. 보안</h3>
-  <p>운영자는 전송 중인 데이터를 HTTPS 등 최신 암호화 방식으로 보호하고, 접근 권한을 최소한으로 제한하는 등 합리적인 보호 조치를 취합니다.</p>
-
-  <h3>8. 국외 이전</h3>
-  <p>Google, Cloudflare 등 글로벌 서비스를 이용하면 정보가 이용자의 거주 국가 밖의 서버에서 처리·저장될 수 있습니다. 이 경우 해당 사업자가 제공하는 보호 조치(표준계약조항 등)에 따라 처리됩니다.</p>
-
-  <h3>9. 아동의 개인정보</h3>
-  <p>서비스는 만 14세 미만(및 각 지역의 법정 연령 미만) 아동을 주된 대상으로 하지 않으며, 아동의 개인정보를 알면서 수집하지 않습니다. 확인되면 즉시 삭제합니다. 아동 대상 앱을 출시할 경우 Google Play 가족 정책에 따라 별도로 안내합니다.</p>
-
-  <h3>10. 앱별 안내</h3>
-  <p>앱이 출시되면 앱마다 수집 항목, 사용 권한, 사용하는 외부 SDK를 이곳 또는 앱의 스토어 페이지에 표시합니다. 이 내용은 스토어에 등록한 데이터 보안 정보와 일치하도록 관리합니다.</p>
-  <!-- TODO: 앱 출시 시 앱별 항목 추가 (수집 데이터, 권한, SDK) -->
-
-  <h3>11. 방침의 변경</h3>
-  <p>이 방침을 바꾸면 이 페이지에 시행일과 함께 게시하고, 중요한 변경은 앱 안이나 사이트에서 알립니다.</p>
-
-  <h3>12. 문의처</h3>
-  <p>운영자: Venikit(베니킷) · 대표 및 개인정보 보호책임자: 황준석 · 사업자등록번호: 139-48-01309 · 개인정보 문의 및 삭제 요청: <a href="mailto:contact@venikit.com">contact@venikit.com</a> <!-- TODO --></p>
-</div>
-
-<!-- PRIVACY (English) -->
-<div class="wrap en">
-  <h2>Privacy Policy</h2>
-  <p class="meta">Effective: TODO Month 00, 2026 · Last updated: TODO Month 00, 2026</p>
-  <p style="margin-top:16px">Venikit (sole proprietorship, "we", "us") respects your privacy and complies with applicable data protection laws and the Google Play Developer Program Policies. This policy applies to our mobile apps and to this website and its web apps (the "Services"). Because data practices differ by app, each app's specifics are listed under "App-specific details" below and in the store's Data safety section.</p>
-
-  <h3>1. Information we collect</h3>
-  <ul>
-    <li><b>Information you provide:</b> your email address and message when you contact us; for apps with accounts, the information needed to create one (for example, an email address).</li>
-    <li><b>Information collected automatically:</b> device model, OS version, app version, language, crash and error logs, and usage records.</li>
-    <li><b>Advertising information:</b> in Services that show ads, ad identifiers, IP addresses, and cookies may be collected by advertising partners such as Google.</li>
-  </ul>
-  <p>We do not collect data that a feature does not need. When a feature needs a sensitive permission (location, contacts, photos and videos, microphone, camera), the app shows a clear in-app disclosure explaining what is accessed and how it is used immediately before the permission request, and accesses the data only after you agree.</p>
-
-  <h3>2. How we use information</h3>
-  <ul>
-    <li>To provide, maintain, and improve the Services</li>
-    <li>To diagnose errors and keep the Services secure and free of abuse</li>
-    <li>To respond to your messages</li>
-    <li>To show ads, where a Service includes advertising</li>
-  </ul>
-  <p>We use data only for these purposes, which you can reasonably expect.</p>
-
-  <h3>3. No sale of data; sharing</h3>
-  <p>We do not sell your personal or sensitive data, and we do not share it with third parties except where required by law. We may use third-party services, including SDKs, that process data under their own policies:</p>
-  <ul>
-    <li>Google (AdMob, AdSense, Google Play services, Firebase, etc.): advertising, analytics, crash reporting</li>
-    <li>Cloudflare and GitHub: website hosting and security</li>
-  </ul>
-  <p>The services each app actually uses are listed in its app-specific details, and we check that the SDKs we use comply with applicable policies.</p>
-
-  <h3>4. Advertising and cookies</h3>
-  <p>Some Services may show ads through Google AdSense or Google AdMob. Google and other ad partners may use cookies or advertising identifiers to show ads based on your previous visits or use. You can turn off personalized ads in <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a>, reset or delete your device advertising ID, or block cookies in your browser. Where required (for example, in the EEA and UK), ads are personalized only after consent collected through a consent management platform.</p>
-
-  <h3>5. Retention and deletion</h3>
-  <p>We delete information once it is no longer needed for the purposes above, unless the law requires us to keep it longer. Support emails are deleted after we have resolved your request. Retention periods for specific data are listed in the app-specific details.</p>
-
-  <h3>6. Your rights; account and data deletion</h3>
-  <p>You may request access, correction, deletion, restriction of processing, or withdrawal of consent. We respect the rights provided by laws such as Korea's PIPA, the EU/UK GDPR, and California's CCPA/CPRA.</p>
-  <p><b>Account and data deletion:</b> apps with accounts provide an in-app option to delete your account and associated data. You can also request deletion without installing the app by emailing the address below with the subject "Account deletion request" and the email address you registered with. We will verify the request, delete the account and associated data, and reply to confirm. Data we are legally required to keep is retained only for the required period and then deleted.</p>
-
-  <h3>7. Security</h3>
-  <p>We protect data in transit with modern encryption such as HTTPS and limit access to what is necessary.</p>
-
-  <h3>8. International transfers</h3>
-  <p>Because we use global providers such as Google and Cloudflare, your information may be processed on servers outside your country. Such transfers rely on the safeguards those providers offer, such as standard contractual clauses.</p>
-
-  <h3>9. Children</h3>
-  <p>Our Services are not directed to children under 14 (or the minimum age in your region), and we do not knowingly collect their personal information. If we learn we have, we delete it promptly. Any app designed for children will follow the Google Play Families Policy and be described separately.</p>
-
-  <h3>10. App-specific details</h3>
-  <p>When an app is released, we list its data collected, permissions used, and third-party SDKs here or on its store page, and keep them consistent with the Data safety information we submit to the store.</p>
-
-  <h3>11. Changes to this policy</h3>
-  <p>If we change this policy, we will post the new version here with its effective date and give notice of material changes in the app or on this site.</p>
-
-  <h3>12. Contact</h3>
-  <p>Operator: Venikit · Representative and data protection contact: Junseok Hwang · Business registration no. (Korea): 139-48-01309 · Privacy questions and deletion requests: <a href="mailto:contact@venikit.com">contact@venikit.com</a></p>
-</div>
+<section class="page policy" id="privacy">
+  <div class="wrap" id="policy" data-i18n-html="policy"></div>
 </section>
 
-<!-- CONTACT -->
-<section class="page" id="contact" data-title-ko="Contact — Venikit" data-title-en="Contact — Venikit">
+<section class="page" id="contact">
   <div class="wrap">
-    <h2>Contact</h2>
-    <p class="ko">문의, 제안, 버그 제보를 환영합니다. 개인정보·삭제 요청도 이메일로 받습니다.</p>
-    <p class="en">Questions, ideas, and bug reports are welcome. Privacy and deletion requests are handled by email too.</p>
-    <div class="contact-list">
-      <!-- TODO: 실제 주소로 교체하고 쓰지 않는 SNS 줄은 삭제 / Replace with real addresses and remove unused lines -->
-      <a href="mailto:contact@venikit.com"><span class="ko">이메일</span><span class="en">Email</span> <span>contact@venikit.com</span></a>
-      <a href="https://github.com/your-id" target="_blank" rel="noopener">GitHub <span>github.com/your-id</span></a>
-      <a href="https://x.com/your-id" target="_blank" rel="noopener">X (Twitter) <span>@your-id</span></a>
-      <a href="https://instagram.com/your-id" target="_blank" rel="noopener">Instagram <span>@your-id</span></a>
-    </div>
+    <h2 data-i18n="contact_h"></h2>
+    <p data-i18n="contact_p"></p>
+    <div class="contact-list" id="contact-list"></div>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© <span id="yr"></span> Venikit. All rights reserved.</span>
-    <a href="#privacy"><span class="ko">개인정보처리방침</span><span class="en">Privacy Policy</span></a>
-    <div class="biz">
-      <span class="ko">상호: Venikit(베니킷) · 대표: 황준석 · 사업자등록번호: 139-48-01309</span>
-      <span class="en">Business name: Venikit · Representative: Junseok Hwang · Business registration no. (Korea): 139-48-01309</span>
-    </div>
+    <span data-i18n="foot"></span>
+    <a href="#privacy" data-i18n="nav_privacy"></a>
+    <div class="biz" data-i18n="biz"></div>
   </div>
 </footer>
+<noscript><p style="padding:20px">Please enable JavaScript to view this site.</p></noscript>
 
 <script>
-/* TODO: 앱·웹앱 등록 / Add your apps here. name·desc는 {ko, en} 형태.
-   apps:    { name:{ko,en}, desc:{ko,en}, play:"URL", appstore:"URL" }
-   webapps: { name:{ko,en}, desc:{ko,en}, url:"/path/" } */
-var apps = [];
-var webapps = [{ name:{ko:"픽셀만들기",en:"PixelMaker"}, desc:{ko:"그림이나 사진을 원하는 픽셀로 만듭니다",en:"Turn your photos or pictures into pixel art"}, url:"https://pixel.venikit.com" }];
-
-var T = {
-  ko:{ae:'첫 앱을 준비하고 있습니다', at:'출시되면 이곳에 Google Play와 App Store 링크가 표시됩니다.',
-      we:'웹앱을 준비하고 있습니다', wt:'완성되는 대로 이곳에서 바로 사용할 수 있습니다.', open:'바로 사용'},
-  en:{ae:'Our first app is on the way', at:'Google Play and App Store links will appear here once it is released.',
-      we:'Our web apps are on the way', wt:'You will be able to use them right here as soon as they are ready.', open:'Open'}
+/* ===== 사이트 설정 (TODO: 값을 채우세요) ===== */
+var SITE = {
+  email: "contact@example.com",              // TODO
+  github: "https://github.com/your-id",      // TODO (쓰지 않으면 "")
+  x: "https://x.com/your-id",                // TODO (쓰지 않으면 "")
+  instagram: "https://instagram.com/your-id",// TODO (쓰지 않으면 "")
+  effective: "TODO 2026-00-00",              // 정책 시행일
+  updated: "TODO 2026-00-00",                // 정책 최종 수정일
+  regNo: "139-48-01309",
+  repKo: "황준석", repEn: "Junseok Hwang"
 };
-var lang = 'ko';
 
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function tx(o){return typeof o==='object' ? (o[lang]||o.ko||'') : o}
+/* ===== 앱 목록: name/desc는 {언어코드:문구}. 없는 언어는 en → ko 순으로 대체 ===== */
+var apps = [];
+var webapps = [{
+  name:{ko:"픽셀만들기", en:"PixelMaker"},
+  desc:{ko:"그림이나 사진을 원하는 픽셀로 만듭니다", en:"Turn your photos or pictures into pixel art"},
+  url:"https://pixel.venikit.com"
+}];
 
-function render(id, items, et, tt, cardFn){
-  var el = document.getElementById(id);
-  el.innerHTML = items.length
-    ? '<div class="list">'+items.map(cardFn).join('')+'</div>'
-    : '<div class="empty"><b>'+et+'</b>'+tt+'</div>';
+/* ===== 언어 목록 [코드, 표시 이름, html lang, 방향] ===== */
+var LANGS = [
+  ['ko','한국어','ko','ltr'],['en','English','en','ltr'],['es','Español','es','ltr'],
+  ['ja','日本語','ja','ltr'],['zh-Hans','简体中文','zh-Hans','ltr'],['zh-Hant','繁體中文','zh-Hant','ltr'],
+  ['de','Deutsch','de','ltr'],['fr','Français','fr','ltr'],['pt','Português (Brasil)','pt-BR','ltr'],
+  ['hi','हिन्दी','hi','ltr'],['ar','العربية','ar','rtl'],['id','Bahasa Indonesia','id','ltr'],['vi','Tiếng Việt','vi','ltr']
+];
+var FONT = { ko:'Noto Sans KR', ja:'Noto Sans JP', 'zh-Hans':'Noto Sans SC', 'zh-Hant':'Noto Sans TC', ar:'Noto Sans Arabic', hi:'Noto Sans Devanagari' };
+
+var lang = 'en', pages = ['home','apps','webapps','privacy','contact'];
+var sel = document.getElementById('langsel');
+LANGS.forEach(function(l){ var o=document.createElement('option'); o.value=l[0]; o.textContent=l[1]; sel.appendChild(o); });
+
+function info(code){ return LANGS.filter(function(l){return l[0]===code})[0] || LANGS[1]; }
+function vars(){
+  return { EMAIL:SITE.email, EFFECTIVE:SITE.effective, UPDATED:SITE.updated, REGNO:SITE.regNo,
+           REP: lang==='ko' ? SITE.repKo : SITE.repEn, YEAR:new Date().getFullYear() };
+}
+function t(k){
+  var p=(window.I18N||{})[lang]||{}, e=(window.I18N||{}).en||{};
+  var v = p[k]!=null ? p[k] : e[k];
+  if(v==null) return '';
+  var V=vars();
+  return v.replace(/\{\{(\w+)\}\}/g, function(m,x){ return x in V ? V[x] : m; });
+}
+function tx(o){ return typeof o==='object' ? (o[lang]||o.en||o.ko||'') : o; }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}); }
+
+function loadPack(code, cb){
+  window.I18N = window.I18N || {};
+  if(I18N[code]) return cb();
+  var s=document.createElement('script');
+  s.src='lang/'+code+'.js'; s.onload=cb; s.onerror=cb;
+  document.head.appendChild(s);
+}
+function loadFont(code){
+  var f=FONT[code], stack="system-ui,sans-serif";
+  if(f){
+    var id='font-'+code;
+    if(!document.getElementById(id)){
+      var l=document.createElement('link'); l.id=id; l.rel='stylesheet';
+      l.href='https://fonts.googleapis.com/css2?family='+f.replace(/ /g,'+')+':wght@400;500;700&display=swap';
+      document.head.appendChild(l);
+    }
+    stack="'"+f+"',"+stack;
+  }
+  document.documentElement.style.setProperty('--body', stack);
+  document.documentElement.style.setProperty('--display', "'Sora',"+stack);
+}
+
+function renderTray(){
+  var items = apps.map(function(a){ return {name:a.name, href:a.play||a.appstore||'#apps'}; })
+    .concat(webapps.map(function(w){ return {name:w.name, href:w.url}; }));
+  var h='<div class="slot full">Venikit</div>';
+  items.forEach(function(i){
+    var ext = /^https?:/.test(i.href);
+    h+='<a class="slot full" href="'+esc(i.href)+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+esc(tx(i.name))+'</a>';
+  });
+  for(var n=items.length+1; n<4; n++) h+='<div class="slot" aria-hidden="true">'+esc(t('slot_next'))+'</div>';
+  document.getElementById('tray').innerHTML=h;
+}
+function renderList(id, items, et, ep, card){
+  document.getElementById(id).innerHTML = items.length
+    ? '<div class="list">'+items.map(card).join('')+'</div>'
+    : '<div class="empty"><b>'+esc(t(et))+'</b>'+esc(t(ep))+'</div>';
 }
 function renderLists(){
-  var t = T[lang];
-  render('apps-list', apps, t.ae, t.at, function(a){
+  renderList('apps-list', apps, 'empty_app_t','empty_app_p', function(a){
     var b='';
     if(a.play) b+='<a href="'+esc(a.play)+'" target="_blank" rel="noopener">Google Play</a>';
     if(a.appstore) b+='<a href="'+esc(a.appstore)+'" target="_blank" rel="noopener">App Store</a>';
     return '<article class="item"><h3>'+esc(tx(a.name))+'</h3><p>'+esc(tx(a.desc))+'</p><div class="badges">'+b+'</div></article>';
   });
-  render('webapps-list', webapps, t.we, t.wt, function(w){
-    return '<article class="item"><h3>'+esc(tx(w.name))+'</h3><p>'+esc(tx(w.desc))+'</p><div class="badges"><a href="'+esc(w.url)+'">'+t.open+'</a></div></article>';
+  renderList('webapps-list', webapps, 'empty_web_t','empty_web_p', function(w){
+    return '<article class="item"><h3>'+esc(tx(w.name))+'</h3><p>'+esc(tx(w.desc))+'</p><div class="badges"><a href="'+esc(w.url)+'">'+esc(t('open'))+'</a></div></article>';
   });
 }
+function renderContact(){
+  var rows=[[t('c_email'),SITE.email,'mailto:'+SITE.email],['GitHub',SITE.github,SITE.github],['X (Twitter)',SITE.x,SITE.x],['Instagram',SITE.instagram,SITE.instagram]];
+  document.getElementById('contact-list').innerHTML = rows.filter(function(r){return r[1];}).map(function(r){
+    var ext=r[2].indexOf('mailto:')!==0;
+    return '<a href="'+esc(r[2])+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+esc(r[0])+' <span>'+esc(r[1].replace(/^https?:\/\/(www\.)?/,''))+'</span></a>';
+  }).join('');
+}
 
-var pages = ['home','apps','webapps','privacy','contact'];
 function route(keepScroll){
-  var h = (location.hash||'#home').slice(1);
-  if(pages.indexOf(h)<0) h = 'home';
+  var h=(location.hash||'#home').slice(1);
+  if(pages.indexOf(h)<0) h='home';
   pages.forEach(function(p){ document.getElementById(p).classList.toggle('on', p===h); });
   document.querySelectorAll('nav a').forEach(function(a){
     if(a.getAttribute('href')==='#'+h) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
   });
-  document.title = document.getElementById(h).getAttribute('data-title-'+lang);
+  document.title = t('title_'+(h==='webapps'?'web':h));
   if(!keepScroll) window.scrollTo(0,0);
 }
 
-function setLang(l, save){
-  lang = l;
-  document.documentElement.lang = l;
-  document.querySelectorAll('.lang button').forEach(function(b){
-    b.setAttribute('aria-pressed', b.getAttribute('data-set')===l ? 'true' : 'false');
-  });
-  if(save){ try{ localStorage.setItem('venikit-lang', l); }catch(e){} }
-  renderLists();
-  route(true);
+function applyLang(code, save){
+  loadPack('en', function(){ loadPack(code, function(){
+    lang = (window.I18N && I18N[code]) ? code : 'en';
+    var li = info(lang);
+    document.documentElement.lang = li[2];
+    document.documentElement.dir = li[3];
+    sel.value = lang;
+    loadFont(lang);
+    document.querySelectorAll('[data-i18n]').forEach(function(el){ el.textContent = t(el.getAttribute('data-i18n')); });
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el){ el.innerHTML = t(el.getAttribute('data-i18n-html')); });
+    renderTray(); renderLists(); renderContact(); route(true);
+    if(save){ try{ localStorage.setItem('venikit-lang', lang); }catch(e){} }
+  }); });
+}
+function detect(){
+  var saved=null; try{ saved=localStorage.getItem('venikit-lang'); }catch(e){}
+  if(saved && LANGS.some(function(l){return l[0]===saved;})) return saved;
+  var n=(navigator.language||'en').toLowerCase();
+  if(n.indexOf('zh')===0) return /tw|hk|mo|hant/.test(n) ? 'zh-Hant' : 'zh-Hans';
+  var base=n.split('-')[0];
+  return LANGS.some(function(l){return l[0]===base;}) ? base : 'en';
 }
 
-document.querySelectorAll('.lang button').forEach(function(b){
-  b.addEventListener('click', function(){ setLang(b.getAttribute('data-set'), true); });
-});
+sel.addEventListener('change', function(){ applyLang(sel.value, true); });
 window.addEventListener('hashchange', function(){ route(false); });
-document.getElementById('yr').textContent = new Date().getFullYear();
-
-var saved = null;
-try{ saved = localStorage.getItem('venikit-lang'); }catch(e){}
-setLang(saved==='en'||saved==='ko' ? saved : ((navigator.language||'ko').toLowerCase().indexOf('ko')===0 ? 'ko' : 'en'), false);
+applyLang(detect(), false);
 </script>
 </body>
 </html>
