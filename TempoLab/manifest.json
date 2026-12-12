@@ -1,0 +1,19 @@
+{
+  "name": "TempoLab - 음원 속도·피치 변환",
+  "short_name": "TempoLab",
+  "description": "음원 속도·피치 변환, 구간 자르기·이어붙이기, 멀티트랙 편집, 메트로놈",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0d0f13",
+  "theme_color": "#0d0f13",
+  "lang": "ko",
+  "categories": ["music", "utilities"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml"}
+  ]
+}
