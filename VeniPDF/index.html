@@ -1,1 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Veni PDF</title>
+<meta name="description" content="Edit PDFs on your device, with no uploads.">
+<meta name="theme-color" content="#c2410c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <strong>Veni <em>PDF</em></strong>
+  <span class="safe" data-i18n="safe"></span>
+  <select id="uiLang" data-i18n-aria="uiLang"></select>
+  <button id="undo" disabled data-i18n-title="undo">↶ <span data-i18n="undo"></span></button>
+  <label class="btn primary">＋ <span data-i18n="open"></span><input id="file" type="file" multiple accept="application/pdf,image/*" hidden></label>
+</header>
 
+<main>
+  <aside id="list" data-i18n-aria="pageList">
+    <div class="listbar">
+      <button data-act="selectAll" data-i18n="selectAll"></button>
+      <button data-act="moveUp" data-i18n-title="forward">▲</button>
+      <button data-act="moveDown" data-i18n-title="backward">▼</button>
+    </div>
+    <ol id="thumbs"></ol>
+  </aside>
+
+  <section id="stage">
+    <div id="empty">
+      <h1 data-i18n="dropTitle"></h1>
+      <p data-i18n="dropSub"></p>
+    </div>
+    <div id="view" hidden><canvas id="preview"></canvas></div>
+  </section>
+
+  <aside id="panel">
+    <nav id="tabs">
+      <button data-tab="page" class="on" data-i18n="tabPage"></button>
+      <button data-tab="fix" data-i18n="tabFix"></button>
+      <button data-tab="mark" data-i18n="tabMark"></button>
+      <button data-tab="ocr">OCR</button>
+      <button data-tab="save" data-i18n="tabSave"></button>
+    </nav>
+    <p class="scope" id="scope"></p>
+
+    <div class="tab" data-tab="page">
+      <h3 data-i18n="rotateFlip"></h3>
+      <div class="grid"><button data-act="rotL" data-i18n="rotL"></button><button data-act="rotR" data-i18n="rotR"></button>
+        <button data-act="flipH" data-i18n="flipH"></button><button data-act="flipV" data-i18n="flipV"></button></div>
+      <h3 data-i18n="organize"></h3>
+      <div class="grid"><button data-act="duplicate" data-i18n="duplicate"></button><button data-act="remove" data-i18n="remove"></button>
+        <button data-act="extract" class="wide" data-i18n="extract"></button></div>
+      <h3 data-i18n="split"></h3>
+      <label><span data-i18n="ranges"></span> <input id="ranges" data-i18n-ph="rangesPh" dir="ltr"></label>
+      <button data-act="splitRanges" class="full" data-i18n="splitRanges"></button>
+      <label><span data-i18n="every"></span> <input id="every" type="number" min="1" value="1"></label>
+      <button data-act="splitEvery" class="full" data-i18n="splitEvery"></button>
+    </div>
+
+    <div class="tab" data-tab="fix" hidden>
+      <h3 data-i18n="skewHead"></h3>
+      <label><span data-i18n="angle"></span> <output id="o-skew">0</output>°<input id="skew" type="range" min="-15" max="15" step="0.1" value="0"></label>
+      <button data-act="autoSkew" class="full" data-i18n="autoSkew"></button>
+      <h3 data-i18n="toneHead"></h3>
+      <label><span data-i18n="brightness"></span> <output id="o-brightness">0</output><input data-adj="brightness" type="range" min="-100" max="100" value="0"></label>
+      <label><span data-i18n="contrast"></span> <output id="o-contrast">0</output><input data-adj="contrast" type="range" min="-100" max="100" value="0"></label>
+      <label class="check"><input data-adj="auto" type="checkbox"> <span data-i18n="auto"></span></label>
+      <label><span data-i18n="color"></span> <select data-adj="mode"><option value="color" data-i18n="modeColor"></option><option value="gray" data-i18n="modeGray"></option><option value="bw" data-i18n="modeBw"></option></select></label>
+      <label><span data-i18n="threshold"></span> <output id="o-threshold">160</output><input data-adj="threshold" type="range" min="60" max="230" value="160"></label>
+      <h3 data-i18n="denoise"></h3>
+      <label><span data-i18n="strength"></span> <select data-adj="denoise"><option value="0" data-i18n="off"></option><option value="1" data-i18n="weak"></option><option value="2" data-i18n="strong"></option></select></label>
+      <button data-act="resetFix" class="full" data-i18n="resetFix"></button>
+    </div>
+
+    <div class="tab" data-tab="mark" hidden>
+      <h3 data-i18n="wmRemove"></h3>
+      <p class="hint" data-i18n="wmRights"></p>
+      <button data-act="stripWM" class="full" data-i18n="stripWM"></button>
+      <div class="grid"><button data-tool="erase" data-i18n="erase"></button><button data-tool="pick" data-i18n="pick"></button></div>
+      <label><span data-i18n="tolerance"></span> <output id="o-dropTolerance">30</output><input data-adj="dropTolerance" type="range" min="5" max="90" value="30"></label>
+      <button data-act="resetErase" class="full" data-i18n="resetErase"></button>
+      <h3 data-i18n="annot"></h3>
+      <div class="grid"><button data-tool="highlight" data-i18n="highlight"></button><button data-tool="pen" data-i18n="pen"></button><button data-tool="rect" data-i18n="rect"></button><button data-tool="ellipse" data-i18n="ellipse"></button><button data-tool="memo" data-i18n="memo"></button><input id="color" type="color" value="#f59e0b" data-i18n-aria="annotColor"></div>
+      <button data-act="resetMarks" class="full" data-i18n="resetMarks"></button>
+      <h3 data-i18n="wmAdd"></h3>
+      <label><span data-i18n="wmText"></span> <input id="wm-text" data-i18n-ph="wmPh" dir="auto"></label>
+      <label><span data-i18n="wmSize"></span> <input id="wm-size" type="number" value="48" min="8" max="200"></label>
+      <label><span data-i18n="opacity"></span> <input id="wm-opacity" type="range" min="0.05" max="1" step="0.05" value="0.2"></label>
+      <label><span data-i18n="angle"></span> <input id="wm-angle" type="number" value="45"></label>
+      <label><span data-i18n="wmColor"></span> <input id="wm-color" type="color" value="#6b7280"></label>
+      <label class="check"><input id="wm-tile" type="checkbox"> <span data-i18n="tile"></span></label>
+      <h3 data-i18n="pageNo"></h3>
+      <select id="number"><option value="none" data-i18n="noNum"></option><option value="center" data-i18n="numCenter"></option><option value="right" data-i18n="numRight"></option></select>
+    </div>
+
+    <div class="tab" data-tab="ocr" hidden>
+      <h3 data-i18n="ocrHead"></h3>
+      <label><span data-i18n="language"></span> <select id="lang"><option value="kor+eng">한국어</option><option value="eng">English</option><option value="spa+eng">Español</option><option value="jpn+eng">日本語</option><option value="chi_tra+eng">繁體中文</option><option value="chi_sim+eng">简体中文</option><option value="deu+eng">Deutsch</option><option value="fra+eng">Français</option><option value="por+eng">Português</option><option value="hin+eng">हिन्दी</option><option value="ara+eng">العربية</option><option value="ind+eng">Bahasa Indonesia</option><option value="vie+eng">Tiếng Việt</option></select></label>
+      <button data-act="ocr" class="full primary" data-i18n="runOcr"></button>
+      <p class="hint" data-i18n="ocrHint"></p>
+      <h3 data-i18n="textHead"></h3>
+      <div class="grid"><button data-act="copyText" data-i18n="copy"></button><button data-act="saveText" data-i18n="saveTxt"></button></div>
+      <textarea id="textOut" rows="10" readonly dir="auto" data-i18n-ph="textPh"></textarea>
+    </div>
+
+    <div class="tab" data-tab="save" hidden>
+      <h3 data-i18n="savePdfHead"></h3>
+      <button data-act="savePdf" class="full primary" data-i18n="savePdf"></button>
+      <h3 data-i18n="compressHead"></h3>
+      <select id="level"><option value="96,0.6" data-i18n="lvSmall"></option><option value="130,0.72" selected data-i18n="lvBalanced"></option><option value="180,0.82" data-i18n="lvSharp"></option></select>
+      <button data-act="compress" class="full" data-i18n="compress"></button>
+      <p class="hint" data-i18n="compressHint"></p>
+      <h3 data-i18n="imgHead"></h3>
+      <label><span data-i18n="format"></span> <select id="format"></select></label>
+      <label><span data-i18n="resolution"></span> <select id="dpi"><option value="96">96 dpi</option><option value="150" selected>150 dpi</option><option value="300">300 dpi</option></select></label>
+      <button data-act="saveImages" class="full" data-i18n="saveImages"></button>
+    </div>
+  </aside>
+</main>
+<div id="busy" hidden><div><span></span><p id="busyText"></p></div></div>
+<div id="toast" role="status" hidden></div>
+<script src="vendor/pdf-lib.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
