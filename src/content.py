@@ -61,7 +61,7 @@ PAGES = {
   },
   "webapps": {
     "title": "웹앱 모음 — Venikit",
-    "desc": "Venikit이 만든 무료 웹앱 5종: PixelMaker, DotDay, VeniPDF, TempoLab, Pinball Kuji. 설치 없이 브라우저에서 바로 사용하세요.",
+    "desc": "Venikit이 만든 무료 웹앱 6종: PixelMaker, VeniPic, DotDay, VeniPDF, TempoLab, Pinball Kuji. 설치 없이 브라우저에서 바로 사용하세요.",
     "h1": "웹앱 모음",
     "lead": "아래 도구들은 모두 설치 없이 브라우저에서 바로 열어 쓸 수 있습니다. 용도에 맞는 도구를 골라 자세한 소개를 읽어 보거나, 바로 사용해 보세요.",
   },
@@ -75,7 +75,7 @@ PAGES = {
                             "<b>작아도 쓸모 있게.</b> 많은 기능보다 한 가지 일을 쉽게 끝낼 수 있는 도구를 우선합니다.",
                             "<b>내 정보는 필요한 만큼만.</b> 기능에 꼭 필요하지 않은 정보는 받지 않는 것을 기본으로 합니다. 예를 들어 DotDay의 기록은 이용자의 기기에 저장됩니다.",
                             "<b>계속 고치고 더하기.</b> 쓰시는 분들의 의견을 바탕으로 도구를 다듬고, 새 도구를 하나씩 추가합니다."]),
-      ("지금 제공 중인 서비스", ["현재 PixelMaker, DotDay, VeniPDF, TempoLab, Pinball Kuji 다섯 가지 웹앱을 운영하고 있습니다. 각 도구의 자세한 소개는 <a href=\"webapps.html\">웹앱 모음</a>에서 볼 수 있습니다."]),
+      ("지금 제공 중인 서비스", ["현재 PixelMaker, VeniPic, DotDay, VeniPDF, TempoLab, Pinball Kuji 여섯 가지 웹앱을 운영하고 있습니다. 각 도구의 자세한 소개는 <a href=\"webapps.html\">웹앱 모음</a>에서 볼 수 있습니다."]),
       ("앞으로의 계획", ["웹앱을 꾸준히 늘려 가면서, Google Play와 App Store에 등록하는 모바일 앱도 준비하고 있습니다. 한국을 시작으로 전 세계 사용자를 대상으로 서비스를 넓혀 갈 예정이며, 게임 개발도 검토하고 있습니다."]),
       ("문의와 의견", ["불편한 점, 있었으면 하는 기능, 오류 제보는 언제든 환영합니다. <a href=\"contact.html\">Contact</a> 페이지를 이용해 주세요."]),
     ],
@@ -83,7 +83,7 @@ PAGES = {
     "info": "상호: Venikit(베니킷) · 대표: {REP} · 사업자등록번호: {REGNO} · 이메일: {EMAIL}",
   },
   "contact": {
-    "title": "Contact — Venikit",
+    "title": "문의하기 (Contact) — Venikit",
     "desc": "Venikit에 문의, 제안, 오류 제보, 개인정보 관련 요청을 보내는 방법을 안내합니다.",
     "h1": "Contact",
     "lead": "문의, 제안, 오류 제보를 환영합니다. 아래 방법으로 연락해 주세요. 보통 며칠 안에 답변드립니다.",
@@ -110,7 +110,7 @@ PAGES = {
   },
   "webapps": {
     "title": "Web apps — Venikit",
-    "desc": "Five free web apps by Venikit: PixelMaker, DotDay, VeniPDF, TempoLab, and Pinball Kuji. Use them right in your browser, no installation needed.",
+    "desc": "Six free web apps by Venikit: PixelMaker, VeniPic, DotDay, VeniPDF, TempoLab, and Pinball Kuji. Use them right in your browser, no installation needed.",
     "h1": "Web apps",
     "lead": "Every tool below runs in your browser with nothing to install. Pick one that fits what you need, read the details, or open it right away.",
   },
@@ -124,7 +124,7 @@ PAGES = {
                                        "<b>Small, but useful.</b> We prefer a tool that does one job well over one that does everything.",
                                        "<b>Only the data we need.</b> By default we do not collect information a feature does not need. For example, DotDay keeps your records on your own device.",
                                        "<b>Keep fixing, keep adding.</b> We refine our tools based on feedback and add new ones over time."]),
-      ("What we offer today", ["We currently run five web apps: PixelMaker, DotDay, VeniPDF, TempoLab, and Pinball Kuji. See each one in detail on the <a href=\"webapps.html\">Web apps</a> page."]),
+      ("What we offer today", ["We currently run six web apps: PixelMaker, VeniPic, DotDay, VeniPDF, TempoLab, and Pinball Kuji. See each one in detail on the <a href=\"webapps.html\">Web apps</a> page."]),
       ("What's next", ["We will keep growing the web app lineup while preparing mobile apps for Google Play and the App Store. Starting in Korea, we plan to serve users worldwide, and we are also exploring games."]),
       ("Feedback", ["Problems, feature ideas, and bug reports are always welcome. Please use the <a href=\"contact.html\">Contact</a> page."]),
     ],
@@ -296,3 +296,6 @@ POLICY_EXTRA = {
  "en": ("and keep them consistent with the Data safety information we submit to the store.</p>",
         "<p><b>Web apps:</b> DotDay stores the records you create locally on your own device (in your browser), and you move the record file yourself. Clearing your browser data may also delete your records. Web apps may show ads such as Google AdSense, in which case the \"Advertising and cookies\" section above applies.</p>"),
 }
+
+# 검색엔진 사이트 소유권 확인 코드 (각 웹마스터 도구에서 발급받은 값만 넣으세요. 비워두면 출력되지 않습니다)
+SITE["verify"] = {"google": "", "naver": "", "bing": ""}
