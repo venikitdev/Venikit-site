@@ -43,3 +43,16 @@
 - [x] 롱테일 문답: ko, en, es, ja, zh-Hans
 - [ ] 롱테일 문답: zh-Hant, de, fr, pt, hi, ar, id, vi (src/seo_langs.py 의 해당 언어 D(...) 마지막 인자 lts 에 추가)
 - 해야 할 일 목록: src/SEO.md
+
+## 웹앱 추가 이력 (2)
+- [x] Animal Ladder / 동물 사다리 (ladder.venikit.com, 사다리타기: 복불복·팀 나누기·추첨·제비뽑기): ko/en 상세+롱테일 4문답은 src/content_ladder.py, 11개 언어(상세, 검색용 제목, 홈 문구, 롱테일 2문답)는 src/ladder_langs.py
+- 이름 'Animal Ladder'는 임시 이름. 바꾸려면 content_ladder.py, ladder_langs.py, og.png 의 이름을 치환
+- 현재 앱 7종: pixelmaker, venipic, dotday, venipdf, tempolab, kuji, ladder (APP_ORDER 는 content.py → content_venipic.py → content_ladder.py 순으로 구성)
+- 현재 빌드: 13개 언어 x 12페이지 = 156페이지, sitemap.xml 156개 URL
+- 롱테일 문답 미작성 언어(앱 6종 기준): zh-Hant, de, fr, pt, hi, ar, id, vi (Animal Ladder 는 13개 언어 모두 작성됨)
+
+## Animal Ladder 용량 / 서브도메인 전환기
+- [x] Animal Ladder "최대 10만 명 한 번에" 13개 언어 반영 (src/ladder_scale.py: 소개문, 특징, FAQ, 이용 상황, 롱테일 문답, 카드 문구)
+- [x] 서브도메인 전환기: src/venikit-apps.template.js → site/venikit-apps.js, site/apps.json, site/_headers (사용법: src/SWITCHER.md, 데모: src/switcher-demo.html)
+- 웹앱 목록 원본(딕셔너리): content.py 의 APP_ORDER, APP_URL 과 각 앱 이름. 앱을 추가하면 전환기와 apps.json 에 자동 반영
+- 남은 일(사용자): 각 서브도메인 <head>에 전환기 한 줄 추가, 배포

@@ -6,6 +6,9 @@ from content import *
 import content_seo  # noqa: 롱테일 문구를 content에 덧붙임
 import content_venipic  # noqa: 여섯 번째 웹앱(VeniPic)
 import seo_langs  # noqa: 언어별 검색 노출 문구
+import content_ladder  # noqa: 일곱 번째 웹앱(Animal Ladder)
+import ladder_langs  # noqa: Animal Ladder 11개 언어
+import ladder_scale  # noqa: Animal Ladder "최대 10만 명 한 번에" 반영(13개 언어)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "site")
@@ -59,8 +62,11 @@ def load_lang(code):
     if not os.path.exists(os.path.join(HERE, mod + ".py")): return None
     L = importlib.import_module(mod).L
     C, apps = L["common"], {}
+    LAD = ladder_langs.LADDER.get(code)
+    src_apps = dict(L["apps"])
+    if LAD: src_apps["ladder"] = LAD["app"]
     for s in APP_ORDER:
-        a = dict(L["apps"][s]); sh = APPS[s]["en"]["short"]
+        a = dict(src_apps[s]); sh = APPS[s]["en"]["short"]
         a["short"] = a["name"] = sh
         a["steps"] = [C["open_step"].replace("{n}", sh)] + list(a["steps"])
         a["feats"] = [C["feat_browser"]] + list(a["feats"]) + [C["feat_free"]]
@@ -71,9 +77,12 @@ def load_lang(code):
     if X:
         ui["h_lt"] = X["h_lt"]
         pages["index"]["lt_h"], pages["index"]["lt"] = X["lt_h"], X["lt"]
-        for s in APP_ORDER:
-            apps[s]["seo_title"] = X["titles"][s]
-            if X["lts"].get(s): apps[s]["lt"] = X["lts"][s]
+        for s, t in X["titles"].items(): apps[s]["seo_title"] = t
+        for s, q in X["lts"].items():
+            if q: apps[s]["lt"] = q
+    if LAD:  # Animal Ladder: 검색용 제목, 홈 검색의도 문구, 롱테일 문답
+        apps["ladder"]["seo_title"], apps["ladder"]["lt"] = LAD["title"], LAD["lt"]
+        pages["index"].setdefault("lt", []).append((LAD["item"], "ladder"))
     return dict(ui=ui, pages=pages, apps=apps, extra=L["policy_extra"])
 
 
@@ -281,6 +290,21 @@ def build_privacy_only(lang):
     written.append((curl(lang, "privacy"), [(HTML_LANG[c], curl(c, "privacy")) for c in ORDER] + [("x-default", curl("en", "privacy"))]))
 
 
+def build_registry():
+    """서브도메인 공용 웹앱 목록: apps.json(딕셔너리) + venikit-apps.js(드롭다운 전환기) + CORS 헤더(_headers)."""
+    def nm(l, s): return LD[l]["apps"][s]["name"]
+    def compact(d):  # 영어와 같은 이름은 생략(전환기가 영어로 대체)
+        return {l: v for l, v in d.items() if l == "en" or v != d["en"]}
+    data = {"version": 1, "updated": MAKE_DATE,
+            "home": {"url": SITE["base"] + "/", "name": compact({l: "Venikit · " + LD[l]["ui"]["nav"]["index"] for l in ORDER})},
+            "label": {l: LD[l]["ui"]["nav"]["webapps"] for l in ORDER},
+            "apps": [{"id": s, "url": APP_URL[s], "name": compact({l: nm(l, s) for l in ORDER})} for s in APP_ORDER]}
+    write("apps.json", json.dumps(data, ensure_ascii=False, indent=1) + "\n")
+    tpl = open(os.path.join(HERE, "venikit-apps.template.js"), encoding="utf-8").read()
+    write("venikit-apps.js", tpl.replace("__DATA__", json.dumps(data, ensure_ascii=False, separators=(",", ":"))))
+    write("_headers", "/apps.json\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n\n/venikit-apps.js\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n")
+
+
 def build_misc():
     shutil.copy(os.path.join(HERE, "style.css"), os.path.join(OUT, "style.css"))
     write("ads.txt", "google.com, pub-6859652328851973, DIRECT, f08c47fec0942fa0\n")
@@ -302,6 +326,7 @@ if __name__ == "__main__":
     for c in ORDER:
         build_full(c) if c in FULL else build_privacy_only(c)
     build_misc()
+    build_registry()
     bad = 0
     for root, _, files in os.walk(OUT):
         for f in files:
