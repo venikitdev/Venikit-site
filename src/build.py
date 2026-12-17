@@ -310,14 +310,27 @@ def build_privacy_only(lang):
 
 
 def build_registry():
-    """서브도메인 공용 웹앱 목록: apps.json(딕셔너리) + venikit-apps.js(드롭다운 전환기) + CORS 헤더(_headers)."""
-    def nm(l, s): return LD[l]["apps"][s]["name"]
-    def compact(d):  # 영어와 같은 이름은 생략(전환기가 영어로 대체)
-        return {l: v for l, v in d.items() if l == "en" or v != d["en"]}
-    data = {"version": 1, "updated": MAKE_DATE,
-            "home": {"url": SITE["base"] + "/", "name": compact({l: "Venikit · " + LD[l]["ui"]["nav"]["index"] for l in ORDER})},
+    """서브도메인 공용 웹앱 목록: apps.json(딕셔너리) + venikit-apps.js + CORS 헤더(_headers).
+    표기는 '영어 이름 (해당 언어 이름)', 영어는 영어 이름 하나. 영어 이름은 앱 short, 해당 언어 이름은 switcher_names.py. 영어 이름 알파벳순 정렬."""
+    import switcher_names
+    names = switcher_names.NAMES
+    def fmt(en, local): return en if not local or local.strip().lower() == en.strip().lower() else "%s (%s)" % (en, local)
+    langs = [l for l in ORDER if l != "en"]
+    apps = []
+    for s in sorted(APP_ORDER, key=lambda s: APPS[s]["en"]["short"].lower()):
+        en = APPS[s]["en"]["short"]
+        local = {}
+        for l in langs:
+            v = names.get(l, {}).get(s)
+            if not v: print("경고: switcher_names.py 에 %s/%s 가 없어 영어 이름만 표시됩니다" % (l, s)); continue
+            local[l] = v
+        apps.append({"id": s, "url": APP_URL[s], "en": en, "local": local, "label": dict({"en": en}, **{l: fmt(en, local.get(l)) for l in langs})})
+    hl = {l: names.get(l, {}).get("home") for l in langs}
+    data = {"version": 2, "updated": MAKE_DATE, "format": "en-local",
+            "home": {"url": SITE["base"] + "/", "en": switcher_names.HOME_EN, "local": {l: v for l, v in hl.items() if v},
+                     "label": dict({"en": switcher_names.HOME_EN}, **{l: fmt(switcher_names.HOME_EN, hl[l]) for l in langs})},
             "label": {l: LD[l]["ui"]["nav"]["webapps"] for l in ORDER},
-            "apps": [{"id": s, "url": APP_URL[s], "name": compact({l: nm(l, s) for l in ORDER})} for s in APP_ORDER]}
+            "apps": apps}
     write("apps.json", json.dumps(data, ensure_ascii=False, indent=1) + "\n")
     tpl = open(os.path.join(HERE, "venikit-apps.template.js"), encoding="utf-8").read()
     write("venikit-apps.js", tpl.replace("__DATA__", json.dumps(data, ensure_ascii=False, separators=(",", ":"))))

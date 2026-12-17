@@ -25,17 +25,21 @@
 ```
 - 현재 보고 있는 서브도메인의 링크에는 `aria-current="page"`(드롭다운은 선택 상태)가 붙습니다. CSS 예: `a[aria-current]{font-weight:700}`
 - 표시 자리의 옵션(속성): `data-lang="ko"`(생략하면 html lang → 브라우저 언어), `data-include-home="false"`(홈 제외), `data-exclude-current="true"`(현재 앱 제외), `data-target="_blank"`(새 탭)
-- 이름은 13개 언어 중 선택됩니다(한국어는 "픽셀만들기 (PixelMaker)"처럼, 나머지는 영문 브랜드명).
+- **표기 형식**: `영어 이름 (해당 언어 이름)` — 예) 한국어 `PixelMaker (픽셀만들기)`, 일본어 `PixelMaker (ドット絵メーカー)`, 영어는 `PixelMaker` 하나. 홈은 `Venikit Home (홈)`.
+- **정렬**: 홈이 맨 앞, 이어서 영어 이름 알파벳순(DotDay, HTML Runner, Pinball Kuji, PixelMaker, TempoLab, VeniLadder, VeniPDF, VeniPic). 모든 언어에서 같은 순서입니다.
+- **언어 선택**: `data-lang` → `<html lang>` → 브라우저 언어 순. 서브도메인의 `<html lang>` 가 바뀌면(언어 전환) 자동으로 다시 그립니다. 코드로 바꿨다면 `VenikitApps.refresh()`.
+- **형식 바꾸기**: 자리나 script 태그에 `data-name-format="en"`(영어만) / `"local"`(해당 언어만) / `"en-local"`(기본).
+- **괄호 안 글자 고치기**: `src/switcher_names.py` 에서 언어별로 고치고 다시 빌드하면 모든 서브도메인에 반영됩니다. 새 앱을 추가하면 같은 파일의 모든 언어에 앱 id 를 한 줄씩 추가하세요(빠지면 빌드 때 경고, 영어 이름만 표시).
 
 ## 코드에서 직접 쓰기
 ```js
-// 목록 가져오기: [{ id, name, url, current }]
-const items = VenikitApps.list({ lang: "ko", includeHome: true, excludeCurrent: false });
+// 목록 가져오기: [{ id, name, en, local, url, current }]
+const items = VenikitApps.list({ lang: "ko", includeHome: true, excludeCurrent: false, format: "en-local" });
 
 // 준비 이벤트(원하는 UI를 직접 그릴 때)
 document.addEventListener("venikit-apps:ready", (e) => { /* e.detail.list() */ });
 ```
-빌드 단계에서 쓰려면 `https://venikit.com/apps.json` 을 읽으면 됩니다(구조: `home`, `label`, `apps[].id/url/name{언어}`).
+빌드 단계에서 쓰려면 `https://venikit.com/apps.json` 을 읽으면 됩니다(구조: `home`, `label`, `apps[].id/url/en/local{언어}/label{언어}` — `label` 은 이미 "영어 (해당 언어)"로 만들어진 문자열).
 
 ## 떠 있는 드롭다운이 필요할 때 (선택)
 예전 방식입니다. script 태그에 `data-ui="dropdown"` 를 붙인 경우에만 화면에 표시됩니다.

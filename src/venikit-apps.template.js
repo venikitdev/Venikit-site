@@ -6,7 +6,9 @@
  *    <nav data-venikit-apps></nav>          → <a href>이름</a> 링크들 (div, span 등도 동일)
  *    <select data-venikit-apps></select>    → 드롭다운(선택하면 이동)
  *  자리 옵션(속성): data-lang="ko"  data-include-home="false"  data-exclude-current="true"  data-target="_blank"
- *  코드에서: VenikitApps.list({lang, includeHome, excludeCurrent}) → [{id, name, url, current}]
+ *    data-name-format="en-local|local|en" (기본 en-local: "PixelMaker (픽셀만들기)", 영어는 "PixelMaker" 하나)
+ *  코드에서: VenikitApps.list({lang, includeHome, excludeCurrent, format}) → [{id, name, en, local, url, current}], VenikitApps.refresh()
+ *  <html lang> 가 바뀌면(언어 전환) 자동으로 다시 그립니다. 목록은 영어 이름 알파벳순(홈이 맨 앞)입니다.
  *  준비되면 document 에 'venikit-apps:ready' 이벤트가 발생합니다.
  *  예전처럼 떠 있는 드롭다운이 필요하면 script 태그에 data-ui="dropdown" (data-position, data-theme 선택).
  *  이 파일은 src/build.py 가 자동 생성합니다. 직접 고치지 마세요. */
@@ -29,14 +31,21 @@
   function host(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } }
   var here = location.hostname.replace(/^www\./, "");
 
-  // 이동 가능한 목록: 홈 + 웹앱들 (정해진 주소만)
+  // 이름 표기: en-local = "영어 (해당 언어)", local = 해당 언어만, en = 영어만. 영어 페이지는 영어 이름 하나.
+  function fmtName(en, local, lang, f) {
+    if (!local || lang === "en" || f === "en") return en;
+    if (f === "local") return local;
+    if (local.toLowerCase() === en.toLowerCase()) return en;
+    return en + " (" + (lang === "ar" ? "\u2068" + local + "\u2069" : local) + ")";
+  }
+  // 이동 가능한 목록: 홈 + 웹앱들 (정해진 주소만, 영어 이름 알파벳순)
   function list(o) {
     o = o || {};
-    var lang = pickLang(o.lang), out = [];
-    function nm(m) { return m[lang] || m.en; }
-    var src = [{ id: "home", url: DATA.home.url, name: nm(DATA.home.name) }];
-    for (var i = 0; i < DATA.apps.length; i++) src.push({ id: DATA.apps[i].id, url: DATA.apps[i].url, name: nm(DATA.apps[i].name) });
+    var lang = pickLang(o.lang), f = o.format || "en-local", out = [];
+    var src = [{ id: "home", url: DATA.home.url, en: DATA.home.en, local: DATA.home.local[lang] || "" }];
+    for (var i = 0; i < DATA.apps.length; i++) src.push({ id: DATA.apps[i].id, url: DATA.apps[i].url, en: DATA.apps[i].en, local: DATA.apps[i].local[lang] || "" });
     for (var j = 0; j < src.length; j++) {
+      src[j].name = fmtName(src[j].en, src[j].local, lang, f);
       src[j].current = host(src[j].url) === here;
       if (src[j].id === "home" && o.includeHome === false) continue;
       if (src[j].current && o.excludeCurrent) continue;
@@ -47,12 +56,15 @@
   function label(lang) { var l = pickLang(lang); return DATA.label[l] || DATA.label.en; }
 
   function opts(el) {
-    return { lang: a(el, "data-lang"), includeHome: a(el, "data-include-home") !== "false", excludeCurrent: a(el, "data-exclude-current") === "true" };
+    return { lang: a(el, "data-lang"), includeHome: a(el, "data-include-home") !== "false", excludeCurrent: a(el, "data-exclude-current") === "true", format: a(el, "data-name-format") || a(script, "data-name-format") || "en-local" };
   }
+  var drawn = [];  // 그려진 자리들(언어가 바뀌면 다시 그림)
   function go(url, el) { if (a(el, "data-target") === "_blank") window.open(url, "_blank", "noopener"); else location.href = url; }
 
   function render(el, o) {
-    o = o || opts(el);
+    var auto = !o; o = o || opts(el);
+    if (drawn.indexOf(el) < 0) drawn.push(el);
+    el.__vkOpts = auto ? null : o;
     var items = list(o), tag = el.tagName;
     while (el.firstChild) el.removeChild(el.firstChild);
     if (tag === "SELECT") {
@@ -76,7 +88,8 @@
     }
   }
 
-  var api = { version: DATA.version, updated: DATA.updated, data: DATA, list: list, render: render, label: label };
+  function refresh() { for (var i = 0; i < drawn.length; i++) render(drawn[i], drawn[i].__vkOpts || undefined); }
+  var api = { version: DATA.version, updated: DATA.updated, data: DATA, list: list, render: render, label: label, refresh: refresh };
   window.VenikitApps = api;
 
   // (선택) 떠 있는 드롭다운: script 태그에 data-ui="dropdown" 일 때만 표시
@@ -92,13 +105,14 @@
     root.appendChild(st);
     var sel = document.createElement("select"); root.appendChild(sel);
     if (a(script, "data-target")) sel.setAttribute("data-target", a(script, "data-target"));
-    render(sel, { lang: a(script, "data-lang"), includeHome: true, excludeCurrent: false });
+    render(sel, { lang: a(script, "data-lang"), includeHome: true, excludeCurrent: false, format: a(script, "data-name-format") || "en-local" });
   }
 
   function init() {
     var els = document.querySelectorAll("[data-venikit-apps]");
     for (var i = 0; i < els.length; i++) render(els[i]);
     if (a(script, "data-ui") === "dropdown") floating();
+    if (window.MutationObserver) new MutationObserver(refresh).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
     document.dispatchEvent(new CustomEvent("venikit-apps:ready", { detail: api }));
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();

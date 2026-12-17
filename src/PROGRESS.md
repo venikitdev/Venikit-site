@@ -73,3 +73,9 @@
 - [x] 떠 있는 드롭다운은 data-ui="dropdown" 일 때만 표시(옵트인)
 - 주의: 이미 서브도메인에 한 줄을 넣어 둔 경우 배포 후(캐시 1시간) 떠 있던 드롭다운이 사라짐. 필요하면 data-ui="dropdown" 추가 또는 data-venikit-apps 자리 마련
 - 사용법: src/SWITCHER.md, 데모: src/switcher-demo.html
+
+## 전환기 표기 변경: 영어 (해당 언어) (2026-12)
+- [x] 표기 '영어 이름 (해당 언어 이름)', 영어는 영어 이름 하나. 홈은 'Venikit Home (홈)'. 영어 이름 알파벳순 정렬(홈 맨 앞)
+- [x] 언어별 괄호 안 이름 사전: src/switcher_names.py (12개 언어 x 앱 8종 + 홈). 새 앱 추가 시 같은 파일에 한 줄씩 추가
+- [x] apps.json 구조 v2: apps[].id/url/en/local/label. <html lang> 변경 시 자동 재렌더, data-name-format 옵션(en-local|local|en)
+- 괄호 안 이름(한국어 외)은 기능이 보이는 짧은 이름으로 임시 작성 — 원하는 표현으로 바꿔도 됨
