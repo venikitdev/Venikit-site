@@ -45,14 +45,31 @@
 - 해야 할 일 목록: src/SEO.md
 
 ## 웹앱 추가 이력 (2)
-- [x] Animal Ladder / 동물 사다리 (ladder.venikit.com, 사다리타기: 복불복·팀 나누기·추첨·제비뽑기): ko/en 상세+롱테일 4문답은 src/content_ladder.py, 11개 언어(상세, 검색용 제목, 홈 문구, 롱테일 2문답)는 src/ladder_langs.py
-- 이름 'Animal Ladder'는 임시 이름. 바꾸려면 content_ladder.py, ladder_langs.py, og.png 의 이름을 치환
+- [x] VeniLadder / VeniLadder (ladder.venikit.com, 사다리타기: 복불복·팀 나누기·추첨·제비뽑기): ko/en 상세+롱테일 4문답은 src/content_ladder.py, 11개 언어(상세, 검색용 제목, 홈 문구, 롱테일 2문답)는 src/ladder_langs.py
+- 이름 'VeniLadder'는 임시 이름. 바꾸려면 content_ladder.py, ladder_langs.py, og.png 의 이름을 치환
 - 현재 앱 7종: pixelmaker, venipic, dotday, venipdf, tempolab, kuji, ladder (APP_ORDER 는 content.py → content_venipic.py → content_ladder.py 순으로 구성)
 - 현재 빌드: 13개 언어 x 12페이지 = 156페이지, sitemap.xml 156개 URL
-- 롱테일 문답 미작성 언어(앱 6종 기준): zh-Hant, de, fr, pt, hi, ar, id, vi (Animal Ladder 는 13개 언어 모두 작성됨)
+- 롱테일 문답 미작성 언어(앱 6종 기준): zh-Hant, de, fr, pt, hi, ar, id, vi (VeniLadder 는 13개 언어 모두 작성됨)
 
-## Animal Ladder 용량 / 서브도메인 전환기
-- [x] Animal Ladder "최대 10만 명 한 번에" 13개 언어 반영 (src/ladder_scale.py: 소개문, 특징, FAQ, 이용 상황, 롱테일 문답, 카드 문구)
+## VeniLadder 용량 / 서브도메인 전환기
+- [x] VeniLadder "최대 10만 명 한 번에" 13개 언어 반영 (src/ladder_scale.py: 소개문, 특징, FAQ, 이용 상황, 롱테일 문답, 카드 문구)
 - [x] 서브도메인 전환기: src/venikit-apps.template.js → site/venikit-apps.js, site/apps.json, site/_headers (사용법: src/SWITCHER.md, 데모: src/switcher-demo.html)
 - 웹앱 목록 원본(딕셔너리): content.py 의 APP_ORDER, APP_URL 과 각 앱 이름. 앱을 추가하면 전환기와 apps.json 에 자동 반영
 - 남은 일(사용자): 각 서브도메인 <head>에 전환기 한 줄 추가, 배포
+
+## HTML Runner 추가 + 기존 웹앱 실제 내용 반영 (2026-12)
+- [x] HTML Runner (html.venikit.com, 8번째 앱): ko/en 상세·롱테일 4문답 = src/content_html.py, 11개 언어(상세·검색용 제목·홈 문구·롱테일 2문답) = src/html_langs.py
+- [x] 각 앱 주소를 직접 읽고 실제 기능 반영: src/content_facts.py(ko/en: 소개문, 특징, FAQ, 롱테일 2~3문답, 검색용 제목), src/facts_langs.py(11개 언어: 특징 2줄 + 기능 중심 롱테일 1문답)
+  - 확인한 앱: pixel(팔레트·디더링·스프라이트 시트·업로드 없음), pic(HEIC 등 다수 형식·KB 지정·업로드 없음·메타데이터 제거), pdf(합치기·나누기·OCR·압축·주석·업로드 없음), tempo(속도 0.25~4배·음정·멀티트랙·메트로놈), dotday(사진·메모·숫자, 빠른 기록, 배지), ladder(동물 100종·모드 4종·10만 명·암호학적 난수·이름 브라우저 저장), html(3분할 에디터·실시간 미리보기·콘솔·반응형 미리보기·공유 링크·index.html 저장)
+  - 확인 못 한 앱: kuji(화면에 설명 텍스트 없음) → 기능이 있으면 알려주면 보강
+- [x] 앱 이름 정리: 'Animal Ladder' → 'VeniLadder' (앱 사이트가 쓰는 이름에 맞춤). slug 는 ladder 그대로
+- [x] 개인정보처리방침(13개 언어) "웹앱 안내"에 PixelMaker/VeniPic/VeniPDF/VeniLadder의 기기 내 처리 문장 추가(src/policy_facts.py). HTML Runner 공유 링크의 데이터 처리 방식은 확인되지 않아 제외
+- [x] 예전 단일 페이지 주소(venikit.com/#privacy 등)를 새 주소로 보내는 스크립트를 한국어 홈에 추가
+- 현재 빌드: 13개 언어 x 13페이지 = 169페이지, 앱 8종
+- [ ] 롱테일 문답: 기존 앱 6종은 ko/en 이 가장 풍부(앱당 6~8개), es/ja/zh-Hans 는 기본 2개 + 기능 1개, 그 외 8개 언어는 기능 1개(+HTML Runner 2개, VeniLadder 2~3개)
+
+## 전환기 변경: 링크 정보만 제공 (2026-12)
+- [x] venikit-apps.js 기본 동작을 '화면에 띄우지 않고 데이터만 제공'으로 변경. `data-venikit-apps` 표시 자리(ul/nav/select 등)에 링크를 채우고, `VenikitApps.list()` API와 'venikit-apps:ready' 이벤트 제공
+- [x] 떠 있는 드롭다운은 data-ui="dropdown" 일 때만 표시(옵트인)
+- 주의: 이미 서브도메인에 한 줄을 넣어 둔 경우 배포 후(캐시 1시간) 떠 있던 드롭다운이 사라짐. 필요하면 data-ui="dropdown" 추가 또는 data-venikit-apps 자리 마련
+- 사용법: src/SWITCHER.md, 데모: src/switcher-demo.html

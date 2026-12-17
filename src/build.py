@@ -6,9 +6,14 @@ from content import *
 import content_seo  # noqa: 롱테일 문구를 content에 덧붙임
 import content_venipic  # noqa: 여섯 번째 웹앱(VeniPic)
 import seo_langs  # noqa: 언어별 검색 노출 문구
-import content_ladder  # noqa: 일곱 번째 웹앱(Animal Ladder)
-import ladder_langs  # noqa: Animal Ladder 11개 언어
-import ladder_scale  # noqa: Animal Ladder "최대 10만 명 한 번에" 반영(13개 언어)
+import content_ladder  # noqa: 일곱 번째 웹앱(VeniLadder)
+import ladder_langs  # noqa: VeniLadder 11개 언어
+import ladder_scale  # noqa: VeniLadder "최대 10만 명 한 번에" 반영(13개 언어)
+import content_html  # noqa: 여덟 번째 웹앱(HTML Runner)
+import html_langs  # noqa: HTML Runner 11개 언어
+import content_facts  # noqa: 각 앱 실제 기능·롱테일 보강(ko/en)
+import facts_langs  # noqa: 각 앱 실제 기능·롱테일 보강(11개 언어)
+import policy_facts  # noqa: 정책 웹앱 안내 문장
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "site")
@@ -57,7 +62,8 @@ written = []
 def load_lang(code):
     """ko/en은 content.py, 나머지는 lang_<코드>.py 에서 불러오고 compact 형식을 풀어 줍니다. 파일이 없으면 None."""
     if code in ("ko", "en"):
-        return dict(ui=UI[code], pages=PAGES[code], apps={s: APPS[s][code] for s in APP_ORDER}, extra=POLICY_EXTRA[code][1])
+        ex = POLICY_EXTRA[code][1]
+        return dict(ui=UI[code], pages=PAGES[code], apps={s: APPS[s][code] for s in APP_ORDER}, extra=ex[:-4] + " " + policy_facts.SENT[code] + "</p>")
     mod = "lang_" + code.replace("-", "_")
     if not os.path.exists(os.path.join(HERE, mod + ".py")): return None
     L = importlib.import_module(mod).L
@@ -65,6 +71,8 @@ def load_lang(code):
     LAD = ladder_langs.LADDER.get(code)
     src_apps = dict(L["apps"])
     if LAD: src_apps["ladder"] = LAD["app"]
+    HT = html_langs.HTMLAPP.get(code)
+    if HT: src_apps["html"] = HT["app"]
     for s in APP_ORDER:
         a = dict(src_apps[s]); sh = APPS[s]["en"]["short"]
         a["short"] = a["name"] = sh
@@ -80,10 +88,19 @@ def load_lang(code):
         for s, t in X["titles"].items(): apps[s]["seo_title"] = t
         for s, q in X["lts"].items():
             if q: apps[s]["lt"] = q
-    if LAD:  # Animal Ladder: 검색용 제목, 홈 검색의도 문구, 롱테일 문답
+    if LAD:  # VeniLadder: 검색용 제목, 홈 검색의도 문구, 롱테일 문답
         apps["ladder"]["seo_title"], apps["ladder"]["lt"] = LAD["title"], LAD["lt"]
         pages["index"].setdefault("lt", []).append((LAD["item"], "ladder"))
-    return dict(ui=ui, pages=pages, apps=apps, extra=L["policy_extra"])
+    if HT:  # HTML Runner: 검색용 제목, 홈 검색의도 문구, 롱테일 문답
+        apps["html"]["seo_title"], apps["html"]["lt"] = HT["title"], HT["lt"]
+        pages["index"].setdefault("lt", []).append((HT["item"], "html"))
+    FX = facts_langs.FACTS.get(code)  # 각 앱 실제 기능 2줄 + 기능 중심 롱테일 문답
+    if FX:
+        for s, (f1, f2, q, a) in FX.items():
+            apps[s]["feats"][1:1] = [f1, f2]
+            apps[s].setdefault("lt", []).append((q, a))
+    ex = L["policy_extra"]
+    return dict(ui=ui, pages=pages, apps=apps, extra=ex[:-4] + " " + policy_facts.SENT[code] + "</p>")
 
 
 LD = {c: load_lang(c) for c in ORDER}
@@ -175,6 +192,8 @@ def page(lang, key, title, desc, body, canon, alternates=None, jsonld=None, nav_
                  'var a=document.createElement("a");a.href=M[c][0];a.textContent=M[c][1];var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Close");b.textContent="\u00d7";'
                  'b.onclick=function(){try{localStorage.setItem("vk-lb","1")}catch(e){}d.remove()};d.appendChild(a);d.appendChild(b);document.body.appendChild(d)}catch(e){}})();</script>'
                  % (json.dumps(m, ensure_ascii=False), json.dumps(lang)))
+    if key == "index" and lang == "ko":  # 예전 단일 페이지 주소(#privacy 등)로 들어온 방문자를 새 주소로 안내
+        h.append('<script>(function(){var m={"#privacy":"privacy","#contact":"contact","#webapps":"webapps","#apps":"webapps"},t=m[location.hash];if(t)location.replace(t)})();</script>')
     h.append('</body></html>')
     return "\n".join(h)
 

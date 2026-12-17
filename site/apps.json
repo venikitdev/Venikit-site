@@ -87,8 +87,16 @@
    "id": "ladder",
    "url": "https://ladder.venikit.com",
    "name": {
-    "ko": "동물 사다리 (Animal Ladder)",
-    "en": "Animal Ladder"
+    "ko": "VeniLadder (동물 사다리타기)",
+    "en": "VeniLadder"
+   }
+  },
+  {
+   "id": "html",
+   "url": "https://html.venikit.com",
+   "name": {
+    "ko": "HTML 실행기 (HTML Runner)",
+    "en": "HTML Runner"
    }
   }
  ]

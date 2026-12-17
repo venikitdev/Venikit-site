@@ -1,7 +1,11 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><title>전환기 데모</title><meta name="robots" content="noindex"></head>
-<body style="font-family:system-ui;padding:24px">
-<h1>전환기 데모</h1>
-<p>이 파일은 사이트에 배포되지 않는 로컬 확인용입니다. 아래 한 줄이 전부입니다. 현재 주소가 목록에 없으면 "웹앱" 안내가 선택된 채로 보입니다.</p>
-<script src="https://venikit.com/venikit-apps.js" defer data-position="top-right"></script>
+<html lang="ko"><head><meta charset="utf-8"><title>링크 목록 데모</title><meta name="robots" content="noindex">
+<style>body{font-family:system-ui;padding:24px;max-width:720px}nav a{margin-right:10px}a[aria-current]{font-weight:700}</style></head>
+<body>
+<h1>링크 목록 데모</h1>
+<p>이 파일은 사이트에 배포되지 않는 확인용입니다. 스크립트는 화면에 아무것도 띄우지 않고, 표시한 자리에 링크만 채워 줍니다.</p>
+<h2>링크들 (nav)</h2><nav data-venikit-apps></nav>
+<h2>목록 (ul, 홈 제외)</h2><ul data-venikit-apps data-include-home="false"></ul>
+<h2>드롭다운 (select)</h2><select data-venikit-apps></select>
+<script src="https://venikit.com/venikit-apps.js" defer></script>
 </body></html>
